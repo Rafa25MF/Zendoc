@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trial Zendoc | Teste gratis para clinicas odontologicas</title>
+<meta name="description" content="Ative o trial da Zendoc e teste a gestao da sua clinica odontologica com cadastro seguro, onboarding rapido e consentimento juridico claro.">
+<meta name="application-name" content="Zendoc">
+<meta name="theme-color" content="#1246F0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="/assets/shared/assets/zendoc-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f7f4f0;
+  --panel:#ffffff;
+  --panel-alt:#f5f7ff;
+  --line:#e4ded7;
+  --line-strong:#d5cfc8;
+  --ink:#14110f;
+  --ink-soft:#534c46;
+  --ink-muted:#807870;
+  --blue:#1246f0;
+  --blue-dark:#0e37bf;
+  --blue-soft:#eaf0ff;
+  --success:#0f766e;
+  --shadow:0 28px 80px rgba(18,26,42,.08);
+  --radius-xl:30px;
+  --radius-lg:20px;
+  --radius-md:14px;
+  --font-display:'Outfit',system-ui,sans-serif;
+  --font-body:'Inter',system-ui,sans-serif;
+}
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{min-height:100vh;background:var(--bg);font-family:var(--font-body);color:var(--ink)}
+a{color:inherit}
+.page{max-width:1240px;margin:0 auto;padding:28px 22px 36px}
+.shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,460px);min-height:calc(100vh - 64px);background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow)}
+.form-panel{padding:30px 40px 34px}
+.visual-panel{padding:30px;background:#eef3ff;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:30px}
+.back-link,.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.back-link{padding:11px 16px;border-radius:999px;border:1px solid var(--line);background:#fbfaf8;color:var(--ink-soft);font-size:13px;font-weight:700;transition:.18s ease}
+.back-link:hover{border-color:var(--line-strong);background:#fff;color:var(--ink)}
+.brand{color:var(--ink)}
+.brand-mark{width:40px;height:40px;border-radius:13px;background:var(--blue);display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 10px 24px rgba(18,70,240,.22)}
+.brand-name{font-family:var(--font-display);font-size:19px;font-weight:700;letter-spacing:-.02em}
+.brand-name span{color:var(--blue)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:var(--blue-soft);color:var(--blue);font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.headline{margin-top:18px}
+.headline h1{font-family:var(--font-display);font-size:clamp(2.25rem,4vw,3.35rem);line-height:1.02;letter-spacing:-.04em;max-width:640px}
+.headline p{margin-top:14px;max-width:600px;font-size:15px;line-height:1.8;color:var(--ink-soft)}
+.trust-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0 30px}
+.trust-item{padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.trust-item strong{display:block;font-size:14px;font-weight:800;color:var(--ink)}
+.trust-item span{display:block;margin-top:5px;font-size:12.5px;line-height:1.55;color:var(--ink-muted)}
+.form-shell{padding:28px;border:1px solid var(--line);border-radius:24px;background:#fff}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.span-2{grid-column:1 / -1}
+label{font-size:12px;font-weight:700;color:var(--ink-soft);letter-spacing:.02em}
+input{width:100%;height:48px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:14px;font-family:var(--font-body);color:var(--ink);transition:border-color .16s ease, box-shadow .16s ease}
+input::placeholder{color:#aba39a}
+input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(18,70,240,.12)}
+.consent-card{grid-column:1 / -1;display:grid;grid-template-columns:auto 1fr;gap:14px;padding:16px 18px;border:1px solid var(--line);border-radius:18px;background:#fbfcff}
+.consent-check{position:relative;width:22px;height:22px;margin-top:2px}
+.consent-check input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.consent-check span{display:block;width:22px;height:22px;border-radius:7px;border:1.5px solid #b8c6f5;background:#fff;transition:.16s ease}
+.consent-check input:focus-visible + span{outline:3px solid rgba(18,70,240,.16);outline-offset:2px}
+.consent-check input:checked + span{background:var(--blue);border-color:var(--blue)}
+.consent-copy p{font-size:14px;line-height:1.65;color:var(--ink-soft)}
+.consent-copy a{font-weight:700;color:var(--blue);text-decoration:none}
+.consent-copy small{display:block;margin-top:6px;font-size:12px;line-height:1.55;color:var(--ink-muted)}
+.actions{display:flex;flex-direction:column;gap:12px;margin-top:2px}
+.btn{width:100%;height:52px;border:none;border-radius:15px;background:var(--blue);color:#fff;font-size:14px;font-weight:800;letter-spacing:.01em;cursor:pointer;transition:background .16s ease, transform .16s ease}
+.btn:hover{background:var(--blue-dark);transform:translateY(-1px)}
+.btn:disabled{background:#9cb0f6;cursor:not-allowed;transform:none}
+.helper-row{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--ink-muted)}
+.helper-row a{color:var(--blue);font-weight:700;text-decoration:none}
+.error{display:none;padding:12px 14px;border-radius:14px;border:1px solid #fecaca;background:#fff4f4;color:#b91c1c;font-size:13px;line-height:1.55}
+.visual-frame{position:relative;overflow:hidden;flex:1;min-height:420px;border-radius:24px;background:#dfe7ff}
+.visual-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.visual-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,25,72,.08) 0%,rgba(12,25,72,.52) 100%)}
+.visual-copy{position:absolute;left:24px;right:24px;bottom:24px;color:#fff}
+.visual-copy span{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.visual-copy h2{margin-top:14px;font-family:var(--font-display);font-size:clamp(1.7rem,2.4vw,2.25rem);line-height:1.08;letter-spacing:-.03em}
+.visual-copy p{margin-top:12px;max-width:340px;font-size:13.5px;line-height:1.7;color:rgba(255,255,255,.86)}
+.visual-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.visual-note{padding:16px 18px;border:1px solid rgba(18,70,240,.12);border-radius:18px;background:rgba(255,255,255,.72)}
+.visual-note strong{display:block;font-size:14px;font-weight:800;color:var(--ink)}
+.visual-note span{display:block;margin-top:5px;font-size:12.5px;line-height:1.55;color:var(--ink-soft)}
+@media(max-width:1120px){
+  .shell{grid-template-columns:1fr}
+  .visual-panel{border-left:none;border-top:1px solid var(--line)}
+}
+@media(max-width:720px){
+  .page{padding:16px}
+  .shell{min-height:auto}
+  .form-panel,.visual-panel{padding:22px}
+  .topbar{flex-direction:column-reverse;align-items:flex-start}
+  .trust-strip,.visual-list,.form-grid{grid-template-columns:1fr}
+  .form-shell{padding:20px}
+}
+</style>
+</head>
+<body>
+  <main class="page">
+    <section class="shell">
+      <div class="form-panel">
+        <div class="topbar">
+          <a href="/acesso/portal-zendoc-r3v9k" class="back-link"><i class="fa-solid fa-arrow-left"></i>Voltar para os planos</a>
+          <a href="/acesso/portal-zendoc-r3v9k" class="brand" aria-label="Zendoc">
+            <span class="brand-mark"><i class="fa-solid fa-tooth"></i></span>
+            <span class="brand-name">Zen<span>doc</span></span>
+          </a>
+        </div>
+
+        <span class="eyebrow"><i class="fa-solid fa-bolt"></i>Trial de 7 dias</span>
+
+        <div class="headline">
+          <h1>Ative seu ambiente Zendoc com um cadastro claro, seguro e pronto para operar.</h1>
+          <p>Crie a conta da sua clinica em poucos minutos, registre o consentimento juridico do cadastro e entre no trial com uma estrutura profissional desde o primeiro acesso.</p>
+        </div>
+
+        <div class="trust-strip">
+          <div class="trust-item">
+            <strong>Sem cartao</strong>
+            <span>O trial comeca sem cobranca e sem comprometer seu fluxo comercial.</span>
+          </div>
+          <div class="trust-item">
+            <strong>Ativacao imediata</strong>
+            <span>Conta liberada para testar agenda, pacientes, prontuarios e operacao.</span>
+          </div>
+          <div class="trust-item">
+            <strong>Consentimento registrado</strong>
+            <span>Privacidade, termos e LGPD aceitos no mesmo fluxo da criacao da conta.</span>
+          </div>
+        </div>
+
+        <div class="form-shell">
+          <form id="trial-form" class="form-grid" novalidate>
+            <div class="field">
+              <label for="clinicName">Nome da clinica</label>
+              <input id="clinicName" name="clinicName" type="text" placeholder="Zendoc Odontologia" required>
+            </div>
+            <div class="field">
+              <label for="ownerName">Responsavel</label>
+              <input id="ownerName" name="ownerName" type="text" placeholder="Seu nome completo" required>
+            </div>
+            <div class="field">
+              <label for="email">E-mail profissional</label>
+              <input id="email" name="email" type="email" placeholder="contato@clinica.com.br" required>
+            </div>
+            <div class="field">
+              <label for="phone">WhatsApp</label>
+              <input id="phone" name="phone" type="tel" placeholder="(11) 99999-9999" required>
+            </div>
+            <div class="field">
+              <label for="password">Senha</label>
+              <input id="password" name="password" type="password" placeholder="Crie uma senha forte" required>
+            </div>
+            <div class="field">
+              <label for="confirmPassword">Confirmar senha</label>
+              <input id="confirmPassword" name="confirmPassword" type="password" placeholder="Repita sua senha" required>
+            </div>
+
+            <div class="consent-card">
+              <label class="consent-check" for="termsConsent">
+                <input id="termsConsent" name="termsConsent" type="checkbox" required>
+                <span aria-hidden="true"></span>
+              </label>
+              <div class="consent-copy">
+                <p>Li e concordo com a <a id="privacyLink" href="/acesso/politica-zd1p7k?flow=trial">Politica de Privacidade</a>, <a id="termsLink" href="/acesso/termos-zd6u3m?flow=trial">Termos de Uso</a> e <a id="lgpdLink" href="/acesso/lgpd-zd5n8r?flow=trial">LGPD</a>.</p>
+                <small>O aceite e necessario para criacao da conta, autenticacao do acesso inicial e protecao juridica da plataforma e da clinica.</small>
+              </div>
+            </div>
+
+            <div class="actions span-2">
+              <button class="btn" type="submit">Criar minha conta gratis</button>
+              <div id="form-error" class="error"></div>
+              <div class="helper-row">
+                <span>Ambiente liberado em poucos instantes.</span>
+                <a href="/acesso/entrar-zendoc-zd8c1t">Ja tenho conta</a>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <aside class="visual-panel" aria-hidden="true">
+        <div class="visual-frame">
+          <img src="/assets/shared/assets/clinic-team.avif" alt="Equipe de clinica odontologica em atendimento profissional">
+          <div class="visual-overlay"></div>
+          <div class="visual-copy">
+            <span><i class="fa-solid fa-shield-heart"></i>Estrutura Zendoc</span>
+            <h2>Uma primeira impressao mais solida para a sua clinica e para o seu time.</h2>
+            <p>O fluxo de ativacao foi redesenhado para transmitir organizacao, credibilidade e clareza antes mesmo do primeiro login.</p>
+          </div>
+        </div>
+
+        <div class="visual-list">
+          <div class="visual-note">
+            <strong>Fluxo enxuto</strong>
+            <span>Sem excesso visual, com hierarquia limpa e validacoes objetivas.</span>
+          </div>
+          <div class="visual-note">
+            <strong>Padrao profissional</strong>
+            <span>Identidade consistente com a Zendoc em todos os pontos de entrada.</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+<script nonce="{{CSP_NONCE}}">
+  const ROUTES = {
+    login: '/acesso/entrar-zendoc-zd8c1t',
+    privacy: '/acesso/politica-zd1p7k?flow=trial',
+    terms: '/acesso/termos-zd6u3m?flow=trial',
+    lgpd: '/acesso/lgpd-zd5n8r?flow=trial'
+  };
+
+  const form = document.getElementById('trial-form');
+  const errorEl = document.getElementById('form-error');
+  const submitBtn = form.querySelector('button[type="submit"]');
+  const termsConsent = document.getElementById('termsConsent');
+  const phoneInput = document.getElementById('phone');
+  const passwordInput = document.getElementById('password');
+  const confirmPasswordInput = document.getElementById('confirmPassword');
+
+  document.getElementById('privacyLink').href = ROUTES.privacy;
+  document.getElementById('termsLink').href = ROUTES.terms;
+  document.getElementById('lgpdLink').href = ROUTES.lgpd;
+
+  function showError(message) {
+    errorEl.textContent = message;
+    errorEl.style.display = 'block';
+  }
+
+  function clearError() {
+    errorEl.style.display = 'none';
+    errorEl.textContent = '';
+  }
+
+  function maskPhone(value) {
+    const digits = String(value || '').replace(/\D/g, '').slice(0, 11);
+    const a = digits.slice(0, 2);
+    const b = digits.slice(2, 7);
+    const c = digits.slice(7, 11);
+    let output = '';
+    if (a) output = `(${a}`;
+    if (a.length === 2) output += ') ';
+    if (b) output += b;
+    if (c) output += `-${c}`;
+    return output;
+  }
+
+  function validatePasswordPolicy(password) {
+    if (password.length < 8) return 'A senha deve ter pelo menos 8 caracteres.';
+    if (!/[A-Z]/.test(password)) return 'A senha deve conter ao menos uma letra maiuscula.';
+    if (!/[a-z]/.test(password)) return 'A senha deve conter ao menos uma letra minuscula.';
+    if (!/\d/.test(password)) return 'A senha deve conter ao menos um numero.';
+    if (!/[^A-Za-z0-9]/.test(password)) return 'A senha deve conter ao menos um simbolo.';
+    return '';
+  }
+
+  function syncSubmitState() {
+    submitBtn.disabled = !termsConsent.checked;
+  }
+
+  phoneInput.addEventListener('input', () => {
+    phoneInput.value = maskPhone(phoneInput.value);
+  });
+
+  [passwordInput, confirmPasswordInput, termsConsent].forEach((field) => {
+    field.addEventListener('input', clearError);
+    field.addEventListener('change', clearError);
+  });
+
+  termsConsent.addEventListener('change', syncSubmitState);
+  syncSubmitState();
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    clearError();
+
+    const clinicName = document.getElementById('clinicName').value.trim();
+    const ownerName = document.getElementById('ownerName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = phoneInput.value.trim();
+    const password = passwordInput.value;
+    const confirmPassword = confirmPasswordInput.value;
+
+    if (!clinicName || !ownerName || !email || !phone || !password || !confirmPassword) {
+      showError('Preencha todos os campos obrigatorios.');
+      return;
+    }
+
+    if (!termsConsent.checked) {
+      showError('Voce precisa aceitar a Politica de Privacidade, os Termos de Uso e a LGPD para continuar.');
+      syncSubmitState();
+      return;
+    }
+
+    const passwordPolicyError = validatePasswordPolicy(password);
+    if (passwordPolicyError) {
+      showError(passwordPolicyError);
+      return;
+    }
+
+    if (password !== confirmPassword) {
+      showError('As senhas nao conferem.');
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Criando sua conta...';
+
+    try {
+      const response = await fetch('/api/public/trial', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          clinicName,
+          ownerName,
+          email,
+          phone,
+          password,
+          legalConsent: {
+            accepted: true,
+            acceptedAt: new Date().toISOString(),
+            version: '2026-03-19',
+            documents: ['politica-privacidade', 'termos-de-uso', 'lgpd']
+          }
+        })
+      });
+
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(data.error || 'Nao foi possivel criar sua conta agora.');
+      }
+
+      window.location.replace(`${ROUTES.login}?msg=trial_criado&email=${encodeURIComponent(email)}`);
+    } catch (error) {
+      showError(error.message || 'Erro de conexao. Tente novamente.');
+      submitBtn.disabled = false;
+      syncSubmitState();
+      submitBtn.textContent = 'Criar minha conta gratis';
+    }
+  });
+</script>
+</body>
+</html>

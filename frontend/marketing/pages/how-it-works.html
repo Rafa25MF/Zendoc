@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Como funciona | Zendoc</title>
+  <meta name="description" content="Veja como a Zendoc organiza a operacao da clinica odontologica em um fluxo mais claro, produtivo e profissional.">
+  <meta name="application-name" content="Zendoc">
+  <meta name="theme-color" content="#1246F0">
+  <link rel="icon" type="image/svg+xml" href="/assets/shared/assets/zendoc-logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#f7f4f0;
+      --white:#ffffff;
+      --ink:#0f0d0b;
+      --ink2:#3a3530;
+      --ink3:#7a736a;
+      --line:#e0dbd4;
+      --blue:#1246F0;
+      --blue-dk:#0c35c2;
+      --blue-lt:#ebefff;
+      --green:#0c6e3d;
+      --green-lt:#e5f5ec;
+      --font-display:'Outfit',system-ui,sans-serif;
+      --font-body:'Inter',system-ui,sans-serif;
+    }
+    body{font-family:var(--font-body);background:var(--bg);color:var(--ink);line-height:1.6}
+    nav{position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:18px 24px;background:rgba(247,244,240,.92);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+    .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+    .logo-icon{width:34px;height:34px;border-radius:10px;background:#1e40af;color:#fff;display:flex;align-items:center;justify-content:center}
+    .logo-name{font-family:var(--font-display);font-weight:700;font-size:18px}
+    .logo-name span{color:#1e40af}
+    .nav-links{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .nav-links a{text-decoration:none}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;font-size:14px;font-weight:700;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+    .btn-primary{background:var(--blue);color:#fff}
+    .btn-primary:hover{background:var(--blue-dk)}
+    .btn-ghost{background:#fff;color:var(--ink2);border:1px solid var(--line)}
+    .btn-ghost:hover{background:#f5f2ee}
+    .page{max-width:1160px;margin:0 auto;padding:42px 24px 80px}
+    .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:start}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:var(--blue-lt);color:var(--blue);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+    h1{font-family:var(--font-display);font-size:clamp(2.4rem,5vw,4.6rem);line-height:1.03;letter-spacing:-.04em;margin-top:18px}
+    .hero p{margin-top:18px;font-size:1rem;color:var(--ink2);max-width:620px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .hero-points{display:grid;gap:12px;margin-top:28px}
+    .hero-point{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:#fff}
+    .hero-point i{color:var(--green);margin-top:4px}
+    .video-shell{border:1px solid var(--line);border-radius:26px;background:#fff;overflow:hidden;box-shadow:0 18px 42px rgba(0,0,0,.08)}
+    .video-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);background:#f5f1eb}
+    .video-top strong{font-size:14px}
+    .video-stage{position:relative;min-height:420px;padding:28px;background:
+      radial-gradient(circle at top right, rgba(18,70,240,.14), transparent 34%),
+      linear-gradient(160deg,#132241 0%,#0f172a 55%,#101a2e 100%);
+      color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+    .video-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.12);font-size:12px;font-weight:700}
+    .video-center{display:grid;gap:18px;justify-items:start}
+    .play{width:78px;height:78px;border-radius:50%;border:none;background:#fff;color:var(--blue);font-size:26px;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 14px 28px rgba(0,0,0,.24)}
+    .video-frame{width:100%;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:rgba(7,12,24,.55);box-shadow:0 18px 32px rgba(0,0,0,.18)}
+    .video-frame video{display:block;width:100%;height:auto;max-height:420px;background:#050b16}
+    .video-copy h2{font-family:var(--font-display);font-size:2rem;letter-spacing:-.03em}
+    .video-copy p{margin-top:12px;max-width:420px;color:rgba(255,255,255,.76)}
+    .video-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .video-step{border:1px solid rgba(255,255,255,.14);border-radius:16px;background:rgba(255,255,255,.08);padding:14px}
+    .video-step strong{display:block;font-size:13px}
+    .video-step span{display:block;margin-top:6px;font-size:12px;color:rgba(255,255,255,.72)}
+    .section{margin-top:72px}
+    .section-head{max-width:680px}
+    .section-head h2{font-family:var(--font-display);font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1.08;letter-spacing:-.03em;margin-top:14px}
+    .section-head p{margin-top:14px;color:var(--ink2)}
+    .grid-3,.grid-2{display:grid;gap:18px;margin-top:28px}
+    .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .card{border:1px solid var(--line);border-radius:20px;background:#fff;padding:22px;box-shadow:0 12px 28px rgba(0,0,0,.05)}
+    .card h3{font-family:var(--font-display);font-size:1.08rem;letter-spacing:-.02em}
+    .card p{margin-top:10px;color:var(--ink2);font-size:14px}
+    .pill{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border-radius:999px;background:var(--blue-lt);color:var(--blue);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+    .timeline{display:grid;gap:14px;margin-top:28px}
+    .timeline-item{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start;padding:18px 20px;border-radius:20px;border:1px solid var(--line);background:#fff}
+    .timeline-num{width:52px;height:52px;border-radius:16px;background:#eff6ff;color:var(--blue);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:1.2rem;font-weight:800}
+    .timeline-item h3{font-family:var(--font-display);font-size:1.05rem}
+    .timeline-item p{margin-top:8px;color:var(--ink2);font-size:14px}
+    .cta{margin-top:72px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(135deg,#fff 0%,#f6f9ff 100%);padding:30px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+    .cta h2{font-family:var(--font-display);font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.08;letter-spacing:-.03em}
+    .cta p{margin-top:12px;color:var(--ink2);max-width:620px}
+    @media(max-width:960px){
+      .hero,.grid-3,.grid-2,.video-steps{grid-template-columns:1fr}
+      .video-stage{min-height:360px}
+      .cta{padding:24px}
+    }
+    @media(max-width:640px){
+      nav{padding:16px}
+      .page{padding:28px 16px 72px}
+      .hero-actions{flex-direction:column}
+      .hero-actions .btn{width:100%}
+      .timeline-item{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/acesso/portal-zendoc-r3v9k" class="logo">
+      <div class="logo-icon"><i class="fa-solid fa-tooth"></i></div>
+      <div class="logo-name">Zen<span>doc</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="/acesso/portal-zendoc-r3v9k" class="btn btn-ghost">Voltar aos planos</a>
+      <a href="/acesso/iniciar-teste-zd7m2q" class="btn btn-primary">Comecar agora</a>
+    </div>
+  </nav>
+
+  <main class="page">
+    <section class="hero">
+      <div>
+        <span class="eyebrow"><i class="fa-solid fa-circle-play"></i>Demonstracao guiada em 90 segundos</span>
+        <h1>Veja como a clínica ganha velocidade sem perder controle</h1>
+        <p>Esta página concentra o que o cliente quer entender logo de cara: o que entra no sistema, como o WhatsApp com IA trabalha, o que cada perfil recebe e por que a operação fica mais simples.</p>
+        <div class="hero-actions">
+          <a href="/acesso/iniciar-teste-zd7m2q" class="btn btn-primary"><i class="fa-solid fa-arrow-right"></i>Testar 7 dias gratis</a>
+          <a href="https://api.whatsapp.com/send?phone=5511999999999&text=Oi%2C+quero+ver+como+funciona+o+Zendoc" target="_blank" class="btn btn-ghost">Falar com a equipe</a>
+        </div>
+        <div class="hero-points">
+          <div class="hero-point"><i class="fa-solid fa-check"></i><div><strong>O paciente é atendido mais rápido</strong><p>IA responde no WhatsApp, agenda, confirma e reativa sem deixar a recepção sobrecarregada.</p></div></div>
+          <div class="hero-point"><i class="fa-solid fa-check"></i><div><strong>A equipe vê só o que precisa</strong><p>Chefe, dentista e secretária entram em painéis rápidos, organizados por perfil e necessidade real.</p></div></div>
+          <div class="hero-point"><i class="fa-solid fa-check"></i><div><strong>Você acompanha clínica, agenda e caixa</strong><p>Sem planilha paralela, sem telas confusas e sem depender de memória para tocar a operação.</p></div></div>
+        </div>
+      </div>
+
+      <div class="video-shell">
+        <div class="video-top">
+          <strong>Visão guiada do sistema</strong>
+          <span style="font-size:12px;color:var(--ink3)">Tempo ideal: 60 a 90 segundos</span>
+        </div>
+        <div class="video-stage">
+          <span class="video-badge"><i class="fa-solid fa-bolt"></i>Pronto para receber seu vídeo demonstrativo</span>
+          <div class="video-center">
+            <div class="video-frame">
+              <video controls playsinline preload="metadata">
+                <source src="/assets/marketing/media/zendoc-demo.mp4" type="video/mp4">
+                Seu navegador nao conseguiu reproduzir o video de apresentacao.
+              </video>
+            </div>
+            <div class="video-copy">
+              <h2>O que o cliente vai enxergar nessa demonstração</h2>
+              <p>Entrada pelo WhatsApp, agenda automática, painel do chefe, rotina do dentista, operação da secretária e fechamento com financeiro integrado.</p>
+            </div>
+          </div>
+          <div class="video-steps">
+            <div class="video-step"><strong>1. WhatsApp e IA</strong><span>Paciente pergunta, recebe resposta e agenda sem espera.</span></div>
+            <div class="video-step"><strong>2. Operação da clínica</strong><span>Equipe acompanha agenda, confirmações e pacientes em tratamento.</span></div>
+            <div class="video-step"><strong>3. Gestão do chefe</strong><span>Financeiro, indicadores e configuração da clínica no mesmo fluxo.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <span class="eyebrow"><i class="fa-solid fa-layer-group"></i>O que cada perfil recebe</span>
+        <h2>Uma experiência pensada para a função de cada pessoa na clínica</h2>
+        <p>O sistema não joga tudo na cara do usuário. Cada perfil entra em uma visão mais limpa, com atalhos úteis e menos fricção operacional.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="pill"><i class="fa-solid fa-crown"></i>Chefe</span>
+          <h3>Decisão rápida e visão completa</h3>
+          <p>Painel com início rápido, indicadores de operação, financeiro, pacientes de oportunidade, checklist da clínica e controle do WhatsApp.</p>
+        </article>
+        <article class="card">
+          <span class="pill"><i class="fa-solid fa-tooth"></i>Dentista</span>
+          <h3>Foco em agenda e tratamento</h3>
+          <p>Prontuário, próximos atendimentos, retornos clínicos, pacientes em tratamento e atalhos para agir sem navegar por menus desnecessários.</p>
+        </article>
+        <article class="card">
+          <span class="pill"><i class="fa-solid fa-headset"></i>Secretária</span>
+          <h3>Recepção mais leve e organizada</h3>
+          <p>Confirmações pendentes, chat ao vivo, pacientes sem retorno e agenda da recepção reunidos em um fluxo simples e objetivo.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <span class="eyebrow"><i class="fa-solid fa-list-check"></i>O que entra no sistema</span>
+        <h2>Da primeira configuração até a operação rodando</h2>
+        <p>O cliente entende rápido como começa, o que precisa configurar e o que já fica disponível logo depois da entrada.</p>
+      </div>
+      <div class="timeline">
+        <article class="timeline-item">
+          <div class="timeline-num">1</div>
+          <div>
+            <h3>Configura a clínica</h3>
+            <p>Cadastro da clínica, equipe, serviços, horários, permissões e preferências do plano de forma guiada e organizada.</p>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <div class="timeline-num">2</div>
+          <div>
+            <h3>Conecta o WhatsApp</h3>
+            <p>O sistema gera o QR Code, valida a conexão e passa a monitorar status, reconexão e notificações da operação.</p>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <div class="timeline-num">3</div>
+          <div>
+            <h3>Ativa o atendimento com IA</h3>
+            <p>Prompt universal, regras da clínica, mensagens estratégicas e limites operacionais moldam a experiência para atendimento real.</p>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <div class="timeline-num">4</div>
+          <div>
+            <h3>Opera com agenda, pacientes e financeiro</h3>
+            <p>Com tudo no mesmo lugar, a clínica passa a atender melhor e o chefe enxerga resultado sem depender de ferramentas soltas.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <span class="eyebrow"><i class="fa-solid fa-gift"></i>O que o cliente leva</span>
+        <h2>Mais do que automação: uma operação mais confiável</h2>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <h3>O que ele recebe imediatamente</h3>
+          <p>IA no WhatsApp, agenda, painel por perfil, pacientes, avaliações, notificações e base para financeiro e crescimento da clínica.</p>
+        </article>
+        <article class="card">
+          <h3>O que ele percebe no dia a dia</h3>
+          <p>Menos mensagens perdidas, menos retrabalho, mais clareza para a equipe e uma experiência mais profissional para o paciente.</p>
+        </article>
+        <article class="card">
+          <h3>O que traz confiança na venda</h3>
+          <p>Fluxo visual por perfil, onboarding guiado, regras claras de plano e integração entre atendimento, operação e gestão.</p>
+        </article>
+        <article class="card">
+          <h3>O que ajuda a converter mais</h3>
+          <p>O cliente consegue se imaginar usando: vê o painel, entende o benefício e percebe como isso reduz caos e aumenta velocidade.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div>
+        <span class="eyebrow"><i class="fa-solid fa-sparkles"></i>Pronto para usar</span>
+        <h2>Se a clínica gostou da demonstração, o próximo passo é simples</h2>
+        <p>Ative o teste, conecte o WhatsApp e comece com o que realmente move a operação. O resto pode ser configurado por etapas sem travar o uso.</p>
+      </div>
+      <div class="nav-links">
+        <a href="/acesso/portal-zendoc-r3v9k" class="btn btn-ghost">Ver planos</a>
+        <a href="/acesso/iniciar-teste-zd7m2q" class="btn btn-primary">Comecar agora</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

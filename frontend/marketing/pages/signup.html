@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assinatura Zendoc | Criacao de conta</title>
+  <meta name="description" content="Crie sua conta Zendoc, escolha o plano ideal para sua clinica e siga para um checkout seguro com consentimento juridico integrado.">
+  <meta name="application-name" content="Zendoc">
+  <meta name="theme-color" content="#1246F0">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="/assets/shared/assets/zendoc-logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#f7f4f0;
+      --panel:#ffffff;
+      --panel-soft:#f8f9ff;
+      --line:#e4ded7;
+      --line-strong:#d4cdc6;
+      --ink:#14110f;
+      --ink-soft:#534c46;
+      --ink-muted:#817971;
+      --blue:#1246f0;
+      --blue-dark:#0e37bf;
+      --blue-soft:#eaf0ff;
+      --green:#0f766e;
+      --green-soft:#ecfdf5;
+      --danger:#b91c1c;
+      --danger-soft:#fff4f4;
+      --shadow:0 28px 80px rgba(18,26,42,.08);
+      --radius-xl:30px;
+      --radius-lg:22px;
+      --radius-md:14px;
+      --font-display:'Outfit',system-ui,sans-serif;
+      --font-body:'Inter',system-ui,sans-serif;
+    }
+    html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+    body{min-height:100vh;background:var(--bg);font-family:var(--font-body);color:var(--ink)}
+    a{color:inherit}
+    .page{max-width:1240px;margin:0 auto;padding:28px 22px 40px}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+    .brand,.back-link,.login-link{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+    .brand{color:var(--ink)}
+    .brand-mark{width:40px;height:40px;border-radius:13px;background:var(--blue);display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 10px 24px rgba(18,70,240,.22)}
+    .brand-name{font-family:var(--font-display);font-size:19px;font-weight:700;letter-spacing:-.02em}
+    .brand-name span{color:var(--blue)}
+    .topbar-actions{display:flex;align-items:center;gap:12px}
+    .back-link,.login-link{padding:11px 16px;border-radius:999px;border:1px solid var(--line);background:#fbfaf8;font-size:13px;font-weight:700;color:var(--ink-soft);transition:.18s ease}
+    .back-link:hover,.login-link:hover{border-color:var(--line-strong);background:#fff;color:var(--ink)}
+    .workspace{display:grid;grid-template-columns:minmax(320px,370px) minmax(0,1fr);background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow)}
+    .summary-panel{padding:32px;border-right:1px solid var(--line);background:var(--panel-soft)}
+    .form-panel{padding:34px 38px}
+    .plan-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:var(--blue-soft);color:var(--blue);font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+    .summary-panel h1{margin-top:18px;font-family:var(--font-display);font-size:clamp(2rem,3vw,2.8rem);line-height:1;letter-spacing:-.04em}
+    .summary-panel p{margin-top:14px;font-size:14px;line-height:1.8;color:var(--ink-soft)}
+    .price-row{display:flex;align-items:flex-end;gap:8px;margin-top:26px}
+    .price-row small{font-size:14px;color:var(--ink-muted);margin-bottom:7px}
+    .price{font-family:var(--font-display);font-size:3.4rem;font-weight:800;line-height:.92;letter-spacing:-.06em}
+    .price-caption{font-size:13px;color:var(--ink-muted);margin-top:8px}
+    .feature-list{list-style:none;display:flex;flex-direction:column;gap:12px;margin-top:24px}
+    .feature-list li{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border:1px solid rgba(18,70,240,.08);border-radius:16px;background:rgba(255,255,255,.72);font-size:13.5px;line-height:1.6;color:var(--ink-soft)}
+    .feature-list i{margin-top:3px;color:var(--green)}
+    .security-box,.timeline-box{margin-top:18px;padding:18px;border:1px solid var(--line);border-radius:18px;background:#fff}
+    .security-box strong,.timeline-box strong{display:block;font-size:14px;font-weight:800;color:var(--ink)}
+    .security-box span,.timeline-box span{display:block;margin-top:6px;font-size:12.5px;line-height:1.65;color:var(--ink-soft)}
+    .timeline{display:grid;gap:12px;margin-top:16px}
+    .timeline-step{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:flex-start}
+    .timeline-step b{width:26px;height:26px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px}
+    .timeline-step div{font-size:13px;line-height:1.6;color:var(--ink-soft)}
+    .timeline-step div strong{display:block;font-size:13px;color:var(--ink);margin-bottom:2px}
+    .form-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:24px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:#f8fafc;border:1px solid var(--line);color:var(--ink-soft);font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+    .form-head h2{margin-top:14px;font-family:var(--font-display);font-size:clamp(2rem,3vw,2.65rem);line-height:1.02;letter-spacing:-.04em}
+    .form-head p{margin-top:10px;max-width:620px;font-size:14px;line-height:1.75;color:var(--ink-soft)}
+    .flow-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .flow-chip{padding:9px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:12px;font-weight:700;color:var(--ink-soft)}
+    form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px}
+    .field{display:flex;flex-direction:column;gap:7px}
+    .field.span-2{grid-column:1 / -1}
+    label{font-size:12px;font-weight:700;color:var(--ink-soft);letter-spacing:.02em}
+    input{width:100%;height:48px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:14px;font-family:var(--font-body);color:var(--ink);transition:border-color .16s ease, box-shadow .16s ease}
+    input::placeholder{color:#aca49b}
+    input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(18,70,240,.12)}
+    .input-error{border-color:var(--danger)}
+    .hint-error{display:none;margin-top:6px;font-size:12px;line-height:1.5;color:var(--danger)}
+    .consent-card{grid-column:1 / -1;display:grid;grid-template-columns:auto 1fr;gap:14px;padding:16px 18px;border:1px solid var(--line);border-radius:18px;background:#fbfcff}
+    .consent-check{position:relative;width:22px;height:22px;margin-top:2px}
+    .consent-check input{position:absolute;inset:0;opacity:0;cursor:pointer}
+    .consent-check span{display:block;width:22px;height:22px;border-radius:7px;border:1.5px solid #b8c6f5;background:#fff;transition:.16s ease}
+    .consent-check input:focus-visible + span{outline:3px solid rgba(18,70,240,.16);outline-offset:2px}
+    .consent-check input:checked + span{background:var(--blue);border-color:var(--blue)}
+    .consent-copy p{font-size:14px;line-height:1.65;color:var(--ink-soft)}
+    .consent-copy a{font-weight:700;color:var(--blue);text-decoration:none}
+    .consent-copy small{display:block;margin-top:6px;font-size:12px;line-height:1.55;color:var(--ink-muted)}
+    .submit-row{grid-column:1 / -1;display:flex;flex-direction:column;gap:12px}
+    .btn{height:52px;border:none;border-radius:15px;background:var(--blue);color:#fff;font-size:14px;font-weight:800;letter-spacing:.01em;cursor:pointer;transition:background .16s ease, transform .16s ease}
+    .btn:hover{background:var(--blue-dark);transform:translateY(-1px)}
+    .btn:disabled{opacity:.72;cursor:not-allowed;transform:none}
+    .btn.loading .spinner{display:inline-block}
+    .btn.loading .btn-text{display:none}
+    .spinner{display:none;width:16px;height:16px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}
+    .below-text{font-size:12.5px;color:var(--ink-muted)}
+    .form-error{display:none;padding:12px 14px;border-radius:14px;border:1px solid #fecaca;background:var(--danger-soft);color:var(--danger);font-size:13px;line-height:1.55}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @media(max-width:1040px){
+      .workspace{grid-template-columns:1fr}
+      .summary-panel{border-right:none;border-bottom:1px solid var(--line)}
+    }
+    @media(max-width:720px){
+      .page{padding:16px}
+      .topbar{flex-direction:column;align-items:flex-start}
+      .topbar-actions{width:100%;justify-content:space-between}
+      .summary-panel,.form-panel{padding:22px}
+      form{grid-template-columns:1fr}
+      .form-head{flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="topbar">
+      <a href="/acesso/portal-zendoc-r3v9k" class="brand" aria-label="Zendoc">
+        <span class="brand-mark"><i class="fa-solid fa-tooth"></i></span>
+        <span class="brand-name">Zen<span>doc</span></span>
+      </a>
+      <div class="topbar-actions">
+        <a href="/acesso/portal-zendoc-r3v9k" class="back-link"><i class="fa-solid fa-arrow-left"></i>Voltar aos planos</a>
+        <a href="/acesso/entrar-zendoc-zd8c1t" class="login-link">Ja tenho conta</a>
+      </div>
+    </div>
+
+    <section class="workspace">
+      <aside class="summary-panel">
+        <span class="plan-badge" id="plan-badge">Plano</span>
+        <h1 id="plan-name">Assinatura Zendoc</h1>
+        <p>Finalize a criacao da conta da sua clinica com um fluxo mais organizado, checklist comercial claro e checkout seguro para validacao do plano.</p>
+
+        <div class="price-row">
+          <small>R$</small>
+          <div class="price" id="plan-price">0</div>
+          <small>/mes</small>
+        </div>
+        <div class="price-caption">Sem setup escondido. Cancelamento conforme politica comercial vigente.</div>
+
+        <ul class="feature-list" id="plan-features"></ul>
+
+        <div class="security-box">
+          <strong>Camada juridica e comercial pronta</strong>
+          <span>O cadastro registra o aceite de privacidade, termos e LGPD antes do redirecionamento para o checkout do AbacatePay.</span>
+        </div>
+
+        <div class="timeline-box">
+          <strong>Como funciona depois daqui</strong>
+          <div class="timeline">
+            <div class="timeline-step">
+              <b>1</b>
+              <div><strong>Crie a conta</strong>Preencha os dados da clinica e valide a senha com politica minima.</div>
+            </div>
+            <div class="timeline-step">
+              <b>2</b>
+              <div><strong>Conclua o pagamento</strong>Voce segue para um checkout seguro sem perder os dados do cadastro.</div>
+            </div>
+            <div class="timeline-step">
+              <b>3</b>
+              <div><strong>Ative a operacao</strong>Depois do checkout, finalize a configuracao da clinica e libere o acesso.</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <div class="form-panel">
+        <div class="form-head">
+          <div>
+            <span class="eyebrow"><i class="fa-solid fa-shield-halved"></i>Conta pagante</span>
+            <h2>Criar conta e seguir para o checkout seguro.</h2>
+            <p>Esse fluxo foi organizado para dar mais previsibilidade ao cliente e manter os dados essenciais da contratacao em um unico passo claro.</p>
+          </div>
+          <div class="flow-row" aria-hidden="true">
+            <span class="flow-chip">1. Dados</span>
+            <span class="flow-chip">2. Pagamento</span>
+            <span class="flow-chip">3. Ativacao</span>
+          </div>
+        </div>
+
+        <form id="signup-form" novalidate>
+          <div class="field">
+            <label for="clinicName">Nome da clinica</label>
+            <input type="text" id="clinicName" placeholder="Zendoc Odontologia" required>
+          </div>
+          <div class="field">
+            <label for="ownerName">Responsavel</label>
+            <input type="text" id="ownerName" placeholder="Seu nome completo" required>
+          </div>
+          <div class="field">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" placeholder="contato@clinica.com.br" required>
+          </div>
+          <div class="field">
+            <label for="phone">WhatsApp</label>
+            <input type="text" id="phone" placeholder="(11) 99999-9999" required>
+          </div>
+          <div class="field">
+            <label for="cnpj">CNPJ</label>
+            <input type="text" id="cnpj" placeholder="00.000.000/0000-00" required>
+            <p class="hint-error" id="cnpjError">CNPJ invalido. Revise os digitos informados.</p>
+          </div>
+          <div class="field">
+            <label for="password">Senha</label>
+            <input type="password" id="password" placeholder="Crie uma senha forte" required>
+            <p class="hint-error" id="passwordError">A senha deve ter no minimo 8 caracteres, com letra maiuscula, minuscula, numero e simbolo.</p>
+          </div>
+          <div class="field span-2">
+            <label for="passwordConfirm">Confirmar senha</label>
+            <input type="password" id="passwordConfirm" placeholder="Repita sua senha" required>
+            <p class="hint-error" id="passwordConfirmError">As senhas nao conferem.</p>
+          </div>
+
+          <div class="consent-card">
+            <label class="consent-check" for="termsConsent">
+              <input type="checkbox" id="termsConsent" required>
+              <span aria-hidden="true"></span>
+            </label>
+            <div class="consent-copy">
+              <p>Li e concordo com a <a id="privacyLink" href="/acesso/politica-zd1p7k?flow=signup">Politica de Privacidade</a>, <a id="termsLink" href="/acesso/termos-zd6u3m?flow=signup">Termos de Uso</a> e <a id="lgpdLink" href="/acesso/lgpd-zd5n8r?flow=signup">LGPD</a>.</p>
+              <small>Esse aceite protege o processo de contratacao, a autenticacao inicial da conta e o tratamento dos dados do responsavel e da clinica.</small>
+            </div>
+          </div>
+
+          <div class="submit-row">
+            <button type="submit" id="submitBtn" class="btn">
+              <span class="spinner"></span>
+              <span class="btn-text">Continuar para o checkout seguro</span>
+            </button>
+            <div class="below-text">Voce sera redirecionado para o checkout seguro do AbacatePay sem perder os dados ja preenchidos.</div>
+            <div class="form-error" id="formError"></div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script nonce="{{CSP_NONCE}}">
+    const ROUTES = {
+      plans: '/acesso/portal-zendoc-r3v9k'
+    };
+
+    const PLANOS = {
+      starter:    { nome:'Essencial', preco:'59',  features:['Agenda online e confirmacoes basicas', 'Cadastro de pacientes e rotina inicial', 'Fluxo comercial enxuto para comecar'] },
+      basic:      { nome:'Profissional', preco:'149', features:['Odontograma digital e agenda mais completa', 'Controle de tratamentos e evolucao operacional', 'Estrutura ideal para clinicas em crescimento'] },
+      pro:        { nome:'Performance', preco:'349', features:['Financeiro, campanhas e automacoes', 'Gestao mais forte para times com maior volume', 'Visao mais avancada de operacao e produtividade'] },
+      enterprise: { nome:'Escala', preco:'697', features:['Multiunidade, multiusuarios e prioridade', 'Operacao estruturada para grupos ou redes', 'Suporte comercial mais proximo e implantacao guiada'] }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const planKey = String(params.get('plano') || '').toLowerCase();
+    const plan = PLANOS[planKey];
+
+    if (!plan) {
+      window.location.replace(ROUTES.plans);
+    }
+
+    document.getElementById('plan-badge').textContent = plan.nome;
+    document.getElementById('plan-name').textContent = `Plano ${plan.nome}`;
+    document.getElementById('plan-price').textContent = plan.preco;
+
+    const featuresList = document.getElementById('plan-features');
+    plan.features.forEach((feature) => {
+      const item = document.createElement('li');
+      item.innerHTML = `<i class="fa-solid fa-circle-check"></i><span>${feature}</span>`;
+      featuresList.appendChild(item);
+    });
+
+    const legalQuery = `?flow=signup&plano=${encodeURIComponent(planKey)}`;
+    document.getElementById('privacyLink').href = `/acesso/politica-zd1p7k${legalQuery}`;
+    document.getElementById('termsLink').href = `/acesso/termos-zd6u3m${legalQuery}`;
+    document.getElementById('lgpdLink').href = `/acesso/lgpd-zd5n8r${legalQuery}`;
+
+    const phoneInput = document.getElementById('phone');
+    const cnpjInput = document.getElementById('cnpj');
+    const cnpjError = document.getElementById('cnpjError');
+    const passwordInput = document.getElementById('password');
+    const passwordConfirmInput = document.getElementById('passwordConfirm');
+    const passwordError = document.getElementById('passwordError');
+    const passwordConfirmError = document.getElementById('passwordConfirmError');
+    const termsConsent = document.getElementById('termsConsent');
+    const formError = document.getElementById('formError');
+    const submitBtn = document.getElementById('submitBtn');
+
+    function maskPhone(value) {
+      const digits = String(value || '').replace(/\D/g, '').slice(0, 11);
+      const a = digits.slice(0, 2);
+      const b = digits.slice(2, 7);
+      const c = digits.slice(7, 11);
+      let output = '';
+      if (a) output = `(${a}`;
+      if (a.length === 2) output += ') ';
+      if (b) output += b;
+      if (c) output += `-${c}`;
+      return output;
+    }
+
+    function maskCNPJ(value) {
+      const digits = String(value || '').replace(/\D/g, '').slice(0, 14);
+      const p1 = digits.slice(0, 2);
+      const p2 = digits.slice(2, 5);
+      const p3 = digits.slice(5, 8);
+      const p4 = digits.slice(8, 12);
+      const p5 = digits.slice(12, 14);
+      let output = '';
+      if (p1) output = p1;
+      if (p2) output += `.${p2}`;
+      if (p3) output += `.${p3}`;
+      if (p4) output += `/${p4}`;
+      if (p5) output += `-${p5}`;
+      return output;
+    }
+
+    function validateCNPJ(value) {
+      const cnpj = String(value || '').replace(/\D/g, '');
+      if (cnpj.length !== 14 || /^(\d)\1+$/.test(cnpj)) return false;
+
+      const calcDigit = (base) => {
+        let sum = 0;
+        let pos = base.length - 7;
+        for (let i = base.length; i >= 1; i--) {
+          sum += Number(base.charAt(base.length - i)) * pos--;
+          if (pos < 2) pos = 9;
+        }
+        return sum % 11 < 2 ? 0 : 11 - (sum % 11);
+      };
+
+      const base = cnpj.slice(0, 12);
+      const digit1 = calcDigit(base);
+      const digit2 = calcDigit(base + digit1);
+      return cnpj.endsWith(`${digit1}${digit2}`);
+    }
+
+    function validatePasswordPolicy(password) {
+      if (password.length < 8) return 'A senha deve ter pelo menos 8 caracteres.';
+      if (!/[A-Z]/.test(password)) return 'A senha deve conter letra maiuscula.';
+      if (!/[a-z]/.test(password)) return 'A senha deve conter letra minuscula.';
+      if (!/\d/.test(password)) return 'A senha deve conter numero.';
+      if (!/[^A-Za-z0-9]/.test(password)) return 'A senha deve conter simbolo.';
+      return '';
+    }
+
+    function resetFieldErrors() {
+      [cnpjError, passwordError, passwordConfirmError, formError].forEach((element) => {
+        element.style.display = 'none';
+      });
+      [cnpjInput, passwordInput, passwordConfirmInput].forEach((element) => {
+        element.classList.remove('input-error');
+      });
+    }
+
+    function syncSubmitState() {
+      submitBtn.disabled = !termsConsent.checked;
+      if (!termsConsent.checked) {
+        submitBtn.classList.remove('loading');
+      }
+    }
+
+    phoneInput.addEventListener('input', () => {
+      phoneInput.value = maskPhone(phoneInput.value);
+      formError.style.display = 'none';
+    });
+
+    cnpjInput.addEventListener('input', () => {
+      cnpjInput.value = maskCNPJ(cnpjInput.value);
+      cnpjError.style.display = 'none';
+      cnpjInput.classList.remove('input-error');
+      formError.style.display = 'none';
+    });
+
+    passwordInput.addEventListener('input', () => {
+      passwordError.style.display = 'none';
+      passwordInput.classList.remove('input-error');
+      formError.style.display = 'none';
+    });
+
+    passwordConfirmInput.addEventListener('input', () => {
+      passwordConfirmError.style.display = 'none';
+      passwordConfirmInput.classList.remove('input-error');
+      formError.style.display = 'none';
+    });
+
+    termsConsent.addEventListener('change', () => {
+      formError.style.display = 'none';
+      syncSubmitState();
+    });
+    syncSubmitState();
+
+    document.getElementById('signup-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      resetFieldErrors();
+
+      const clinicName = document.getElementById('clinicName').value.trim();
+      const ownerName = document.getElementById('ownerName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = phoneInput.value.trim();
+      const cnpjFormatted = cnpjInput.value.trim();
+      const cnpjDigits = cnpjFormatted.replace(/\D/g, '');
+      const password = passwordInput.value;
+      const passwordConfirm = passwordConfirmInput.value;
+      const consentAccepted = termsConsent.checked;
+
+      if (!clinicName || !ownerName || !email || !phone || !cnpjDigits || !password || !passwordConfirm) {
+        formError.textContent = 'Preencha todos os campos obrigatorios.';
+        formError.style.display = 'block';
+        return;
+      }
+
+      if (!validateCNPJ(cnpjDigits)) {
+        cnpjInput.classList.add('input-error');
+        cnpjError.style.display = 'block';
+        return;
+      }
+
+      const passwordPolicyError = validatePasswordPolicy(password);
+      if (passwordPolicyError) {
+        passwordInput.classList.add('input-error');
+        passwordError.textContent = passwordPolicyError;
+        passwordError.style.display = 'block';
+        return;
+      }
+
+      if (password !== passwordConfirm) {
+        passwordConfirmInput.classList.add('input-error');
+        passwordConfirmError.style.display = 'block';
+        return;
+      }
+
+      if (!consentAccepted) {
+        formError.textContent = 'Voce precisa aceitar a Politica de Privacidade, os Termos de Uso e a LGPD para continuar.';
+        formError.style.display = 'block';
+        syncSubmitState();
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.classList.add('loading');
+
+      try {
+        const draftPayload = {
+          clinicName,
+          ownerName,
+          email,
+          phone,
+          cnpj: cnpjDigits,
+          plan: planKey,
+          legalConsent: {
+            accepted: true,
+            acceptedAt: new Date().toISOString(),
+            version: '2026-03-19',
+            documents: ['politica-privacidade', 'termos-de-uso', 'lgpd']
+          }
+        };
+
+        sessionStorage.setItem('signupDraft', JSON.stringify(draftPayload));
+        localStorage.setItem('signupDraft', JSON.stringify(draftPayload));
+
+        const response = await fetch('/api/public/signup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            clinicName,
+            ownerName,
+            email,
+            phone,
+            cnpj: cnpjDigits,
+            plan: planKey,
+            password,
+            legalConsent: {
+              accepted: true,
+              acceptedAt: new Date().toISOString(),
+              version: '2026-03-19',
+              documents: ['politica-privacidade', 'termos-de-uso', 'lgpd']
+            }
+          })
+        });
+
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          throw new Error(data.error || 'Erro ao criar a assinatura.');
+        }
+
+        if (data.signupToken) {
+          sessionStorage.setItem('signupToken', data.signupToken);
+          localStorage.setItem('signupToken', data.signupToken);
+        }
+
+        if (data.checkoutUrl) {
+          window.location.href = data.checkoutUrl;
+          return;
+        }
+
+        throw new Error('Checkout indisponivel.');
+      } catch (error) {
+        formError.textContent = error.message || 'Erro ao iniciar o checkout.';
+        formError.style.display = 'block';
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('loading');
+        syncSubmitState();
+      }
+    });
+  </script>
+</body>
+</html>

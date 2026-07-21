@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Politica de Privacidade | Zendoc</title>
+  <meta name="description" content="Entenda como a Zendoc coleta, utiliza, protege e compartilha dados no cadastro, contratacao e uso da plataforma por clinicas odontologicas.">
+  <meta name="application-name" content="Zendoc">
+  <meta name="theme-color" content="#1246F0">
+  <link rel="icon" type="image/svg+xml" href="/assets/shared/assets/zendoc-logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#f4f7fb;
+      --panel:#ffffff;
+      --line:#dbe5f1;
+      --line-soft:#e8eff7;
+      --ink:#152238;
+      --ink-soft:#43556f;
+      --ink-muted:#6b7c93;
+      --blue:#1246f0;
+      --blue-dark:#0c35c2;
+      --blue-soft:#eaf0ff;
+      --shadow:0 26px 80px rgba(17,34,68,.08);
+      --radius-xl:30px;
+      --radius-lg:22px;
+      --radius-md:14px;
+      --font-display:'Outfit',system-ui,sans-serif;
+      --font-body:'Inter',system-ui,sans-serif;
+    }
+    body{min-height:100vh;background:var(--bg);font-family:var(--font-body);color:var(--ink)}
+    a{color:inherit}
+    .hero{background:#143b8f;padding:32px 0 146px}
+    .hero-inner,.content{max-width:1120px;margin:0 auto;padding:0 22px}
+    .hero-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand,.back-link{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+    .brand{color:#fff}
+    .brand-mark{width:40px;height:40px;border-radius:13px;background:#fff;color:var(--blue);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(9,20,49,.18)}
+    .brand-name{font-family:var(--font-display);font-size:19px;font-weight:700;letter-spacing:-.02em}
+    .brand-name span{color:#c9d8ff}
+    .back-link{padding:11px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font-size:13px;font-weight:700;transition:.18s ease}
+    .back-link:hover{background:rgba(255,255,255,.16)}
+    .hero-copy{margin-top:42px;max-width:760px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+    .hero-copy h1{margin-top:16px;font-family:var(--font-display);font-size:clamp(2.2rem,4vw,3.4rem);line-height:1.02;letter-spacing:-.04em;color:#fff}
+    .hero-copy p{margin-top:14px;max-width:640px;font-size:15px;line-height:1.8;color:rgba(255,255,255,.86)}
+    .meta-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;color:rgba(255,255,255,.76);font-size:13px}
+    .shell{position:relative;margin-top:-94px}
+    .shell-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-xl);box-shadow:var(--shadow);overflow:hidden}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;padding:22px;border-bottom:1px solid var(--line-soft);background:#fcfdff}
+    .tab-link{padding:12px 16px;border-radius:14px;text-decoration:none;font-size:13px;font-weight:700;color:var(--ink-soft);transition:.16s ease}
+    .tab-link:hover{background:#f4f7ff;color:var(--ink)}
+    .tab-link.active{background:var(--blue);color:#fff}
+    .shell-grid{display:grid;grid-template-columns:minmax(260px,320px) minmax(0,1fr);gap:0}
+    .side-panel{padding:28px 24px;border-right:1px solid var(--line-soft);background:#fbfcff}
+    .side-panel h2{font-family:var(--font-display);font-size:1.1rem;letter-spacing:-.02em}
+    .side-panel p{margin-top:10px;font-size:13.5px;line-height:1.75;color:var(--ink-soft)}
+    .summary-list{display:grid;gap:12px;margin-top:22px}
+    .summary-item{padding:16px;border:1px solid var(--line);border-radius:18px;background:#fff}
+    .summary-item strong{display:block;font-size:13px;font-weight:800;color:var(--ink)}
+    .summary-item span{display:block;margin-top:6px;font-size:12.5px;line-height:1.6;color:var(--ink-soft)}
+    .main-panel{padding:30px}
+    .section{padding-bottom:26px;margin-bottom:26px;border-bottom:1px solid var(--line-soft)}
+    .section:last-child{padding-bottom:0;margin-bottom:0;border-bottom:none}
+    .section h3{font-family:var(--font-display);font-size:1.2rem;letter-spacing:-.02em}
+    .section p,.section li{margin-top:10px;font-size:14px;line-height:1.8;color:var(--ink-soft)}
+    .section ul{padding-left:18px}
+    @media(max-width:900px){
+      .hero{padding-bottom:128px}
+      .hero-top{flex-direction:column-reverse;align-items:flex-start}
+      .shell-grid{grid-template-columns:1fr}
+      .side-panel{border-right:none;border-bottom:1px solid var(--line-soft)}
+    }
+    @media(max-width:640px){
+      .hero-inner,.content{padding:0 16px}
+      .tabs,.side-panel,.main-panel{padding:20px}
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-top">
+        <a id="backLink" href="/acesso/portal-zendoc-r3v9k" class="back-link"><i class="fa-solid fa-arrow-left"></i><span id="backLabel">Voltar</span></a>
+        <a href="/acesso/portal-zendoc-r3v9k" class="brand" aria-label="Zendoc">
+          <span class="brand-mark"><i class="fa-solid fa-tooth"></i></span>
+          <span class="brand-name">Zen<span>doc</span></span>
+        </a>
+      </div>
+      <div class="hero-copy">
+        <span class="eyebrow"><i class="fa-solid fa-shield-halved"></i>Politica de Privacidade</span>
+        <h1>Privacidade tratada com clareza desde o primeiro cadastro.</h1>
+        <p>Esta politica explica como a Zendoc coleta, utiliza, protege, compartilha e mantem dados relacionados ao cadastro, contratacao e uso operacional da plataforma por clinicas odontologicas e usuarios autorizados.</p>
+        <div class="meta-row">
+          <span>Ultima atualizacao: 19 de marco de 2026</span>
+          <span>Versao contratual: 2026.03</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="content shell">
+    <section class="shell-card">
+      <nav class="tabs" aria-label="Navegacao legal">
+        <a id="tabPrivacy" class="tab-link active" href="/acesso/politica-zd1p7k">Politica de Privacidade</a>
+        <a id="tabTerms" class="tab-link" href="/acesso/termos-zd6u3m">Termos de Uso</a>
+        <a id="tabLgpd" class="tab-link" href="/acesso/lgpd-zd5n8r">LGPD</a>
+      </nav>
+
+      <div class="shell-grid">
+        <aside class="side-panel">
+          <h2>Resumo rapido</h2>
+          <p>O objetivo deste documento e estabelecer uma base clara de confianca para a relacao entre a Zendoc, a clinica contratante e os usuarios autorizados a operar a plataforma.</p>
+          <div class="summary-list">
+            <div class="summary-item">
+              <strong>O que coletamos</strong>
+              <span>Dados cadastrais, credenciais, registros tecnicos, eventos de acesso e dados operacionais inseridos pela clinica.</span>
+            </div>
+            <div class="summary-item">
+              <strong>Por que tratamos</strong>
+              <span>Para criar contas, autenticar usuarios, processar contratacoes, sustentar a operacao e proteger a plataforma.</span>
+            </div>
+            <div class="summary-item">
+              <strong>Como protegemos</strong>
+              <span>Com controles tecnicos e administrativos compativeis com o contexto de risco e com a funcao de cada ambiente.</span>
+            </div>
+          </div>
+        </aside>
+
+        <div class="main-panel">
+          <section class="section">
+            <h3>1. Escopo desta politica</h3>
+            <p>Esta politica se aplica ao tratamento de dados pessoais realizado pela Zendoc nos fluxos de demonstracao, trial, assinatura, onboarding, autenticacao, suporte, faturamento, implantacao e uso da plataforma, incluindo interacoes comerciais e operacionais ligadas ao servico.</p>
+          </section>
+
+          <section class="section">
+            <h3>2. Categorias de dados tratados</h3>
+            <ul>
+              <li>Dados de identificacao e contato da clinica e do responsavel, como nome, e-mail, telefone, CNPJ e informacoes de cadastro.</li>
+              <li>Dados de autenticacao, seguranca e sessao, como senha, registros de login, IP, dispositivo, navegador, trilhas de acesso e indicadores antifraude.</li>
+              <li>Dados operacionais inseridos pela clinica nos modulos contratados, observada a finalidade de uso da plataforma.</li>
+            </ul>
+          </section>
+
+          <section class="section">
+            <h3>3. Finalidades do tratamento</h3>
+            <p>Os dados sao tratados para viabilizar criacao e manutencao da conta, liberar recursos do plano contratado, autenticar acessos, prevenir fraudes, processar pagamentos, atender solicitacoes de suporte, executar onboarding, gerar registros minimos de auditoria e manter a disponibilidade e seguranca do servico.</p>
+          </section>
+
+          <section class="section">
+            <h3>4. Bases legais aplicaveis</h3>
+            <p>Dependendo do fluxo e do tipo de dado, o tratamento pode se apoiar em execucao contratual, procedimentos preliminares a contrato, cumprimento de obrigacao legal, exercicio regular de direitos, legitimo interesse e consentimento quando exigido ou operacionalmente adotado para reforco de transparencia.</p>
+          </section>
+
+          <section class="section">
+            <h3>5. Compartilhamento com terceiros</h3>
+            <p>A Zendoc pode compartilhar dados com operadores e parceiros essenciais para a prestacao do servico, como infraestrutura, autenticacao, processamento de pagamentos, mensageria, analytics, armazenamento, suporte e seguranca, sempre dentro de necessidade operacional e com clausulas de confidencialidade e protecao adequadas.</p>
+          </section>
+
+          <section class="section">
+            <h3>6. Retencao e seguranca</h3>
+            <p>Os dados sao mantidos pelo periodo necessario para cumprir finalidades legitimas, obrigacoes legais, continuidade contratual, defesa de direitos e requisitos minimos de seguranca. A Zendoc adota controles de acesso, segmentacao de ambientes, registros tecnicos e medidas administrativas proporcionais ao contexto de risco.</p>
+          </section>
+
+          <section class="section">
+            <h3>7. Direitos dos titulares</h3>
+            <p>Os titulares podem solicitar confirmacao de tratamento, acesso, correcao, atualizacao, portabilidade quando cabivel, anonimizacao quando aplicavel e demais direitos previstos na legislacao, observadas as responsabilidades da clinica contratante e as limitacoes legais e tecnicas de cada fluxo.</p>
+          </section>
+
+          <section class="section">
+            <h3>8. Cookies, logs e registros tecnicos</h3>
+            <p>A plataforma pode utilizar recursos tecnicos para manter sessao, reforcar seguranca, melhorar estabilidade e registrar eventos operacionais. Esses registros apoiam autenticacao, monitoramento de abuso, desempenho e continuidade do servico.</p>
+          </section>
+
+          <section class="section">
+            <h3>9. Atualizacoes desta politica</h3>
+            <p>Esta politica pode ser atualizada para refletir evolucoes operacionais, juridicas, de seguranca ou de produto. A versao vigente sera a publicada nesta pagina, observados os fluxos de aceite adotados pela Zendoc quando aplicaveis.</p>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script nonce="{{CSP_NONCE}}">
+    const ROUTES = {
+      plans: '/acesso/portal-zendoc-r3v9k',
+      trial: '/acesso/iniciar-teste-zd7m2q',
+      signup: '/acesso/assinar-plano-zd4x8n',
+      onboarding: '/acesso/configurar-clinica-zd2h6p',
+      privacy: '/acesso/politica-zd1p7k',
+      terms: '/acesso/termos-zd6u3m',
+      lgpd: '/acesso/lgpd-zd5n8r'
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const flow = params.get('flow');
+    const plan = params.get('plano');
+    const query = params.toString();
+    const suffix = query ? `?${query}` : '';
+
+    document.getElementById('tabPrivacy').href = `${ROUTES.privacy}${suffix}`;
+    document.getElementById('tabTerms').href = `${ROUTES.terms}${suffix}`;
+    document.getElementById('tabLgpd').href = `${ROUTES.lgpd}${suffix}`;
+
+    const backLink = document.getElementById('backLink');
+    const backLabel = document.getElementById('backLabel');
+
+    if (flow === 'trial') {
+      backLink.href = ROUTES.trial;
+      backLabel.textContent = 'Voltar para o trial';
+    } else if (flow === 'signup') {
+      backLink.href = `${ROUTES.signup}${plan ? `?plano=${encodeURIComponent(plan)}` : ''}`;
+      backLabel.textContent = 'Voltar para a assinatura';
+    } else if (flow === 'onboarding') {
+      backLink.href = ROUTES.onboarding;
+      backLabel.textContent = 'Voltar para a configuracao';
+    } else {
+      backLink.href = ROUTES.plans;
+      backLabel.textContent = 'Voltar para os planos';
+    }
+  </script>
+</body>
+</html>

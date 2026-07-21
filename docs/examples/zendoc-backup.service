@@ -1,0 +1,17 @@
+[Unit]
+Description=Zendoc Backup Scheduler
+After=network.target mongod.service
+
+[Service]
+Type=simple
+User=zendoc
+WorkingDirectory=/opt/zendoc
+EnvironmentFile=/opt/zendoc/.env
+ExecStart=/usr/bin/node /opt/zendoc/backend/tools/backup/backupService.js
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
+
+

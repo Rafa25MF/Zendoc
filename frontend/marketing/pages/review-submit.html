@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avaliação — Zendoc</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:           #f4f6f9;
+      --card:         #ffffff;
+      --text:         #1a2332;
+      --muted:        #64748b;
+      --subtle:       #94a3b8;
+      --border:       #e2e8f0;
+      --border-focus: #93c5fd;
+      --primary:      #0284c7;
+      --primary-dk:   #0369a1;
+      --primary-lt:   #e0f2fe;
+      --danger:       #dc2626;
+      --danger-lt:    #fef2f2;
+      --success:      #16a34a;
+      --success-lt:   #dcfce7;
+      --amber:        #f59e0b;
+      --amber-lt:     #fffbeb;
+      --amber-bd:     #fde68a;
+      --radius:       14px;
+      --radius-sm:    10px;
+      --shadow:       0 4px 24px rgba(0,0,0,.08), 0 1px 4px rgba(0,0,0,.04);
+    }
+
+    html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+
+    body {
+      font-family: "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 32px 16px 48px;
+    }
+
+    /* ── CARD ────────────────────────────────────────────────────────────── */
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    /* ── CABEÇALHO ───────────────────────────────────────────────────────── */
+    .card-header {
+      padding: 24px 24px 20px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, #f0f9ff 0%, #fff 100%);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--primary);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .brand-icon svg { fill: #fff; }
+    .brand-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: -.01em;
+    }
+    .brand-accent { color: var(--primary); }
+    .clinic-head {
+      min-height: 28px;
+      margin-bottom: 6px;
+    }
+    .clinic-head img {
+      display: block;
+      max-height: 52px;
+      max-width: 180px;
+      margin: 0 auto;
+      object-fit: contain;
+    }
+    .clinic-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .card-subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ── FORM ────────────────────────────────────────────────────────────── */
+    .card-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #374151;
+    }
+    .field-label .req { color: var(--primary); margin-left: 2px; }
+
+    .field-control {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      font-size: 14px;
+      color: var(--text);
+      background: #fff;
+      font-family: inherit;
+      transition: border-color .15s, box-shadow .15s;
+      appearance: none;
+    }
+    textarea.field-control {
+      min-height: 96px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .field-control:focus {
+      outline: none;
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(59,130,246,.12);
+    }
+    .field.is-disabled .field-control {
+      background: #f8fafc;
+      color: var(--subtle);
+      cursor: not-allowed;
+    }
+
+    .field-error {
+      font-size: 12px;
+      color: var(--danger);
+      min-height: 14px;
+      line-height: 1.4;
+    }
+
+    /* ── ESTRELAS ────────────────────────────────────────────────────────── */
+    .stars-wrap { display: flex; flex-direction: column; gap: 8px; }
+    .stars {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .star {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color .12s, background .12s, transform .1s;
+      flex-shrink: 0;
+    }
+    .star svg {
+      width: 22px;
+      height: 22px;
+      fill: #cbd5e1;
+      transition: fill .12s;
+    }
+    .star:hover,
+    .star.is-active,
+    .star.is-selected {
+      border-color: var(--amber-bd);
+      background: var(--amber-lt);
+    }
+    .star.is-active svg,
+    .star.is-selected svg { fill: var(--amber); }
+    .star:active { transform: scale(.9); }
+    .star-label {
+      font-size: 12px;
+      color: var(--subtle);
+      margin-left: 4px;
+    }
+
+    /* ── CHECKBOX ────────────────────────────────────────────────────────── */
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: #374151;
+      cursor: pointer;
+      user-select: none;
+    }
+    .check-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin-top: 1px;
+      flex-shrink: 0;
+      cursor: pointer;
+      accent-color: var(--primary);
+    }
+
+    /* ── HONEYPOT ────────────────────────────────────────────────────────── */
+    .hp {
+      position: absolute;
+      left: -9999px;
+      opacity: 0;
+      pointer-events: none;
+      tabindex: -1;
+    }
+
+    /* ── BOTÃO SUBMIT ────────────────────────────────────────────────────── */
+    .btn-submit {
+      width: 100%;
+      height: 48px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      letter-spacing: .01em;
+      transition: background .15s, transform .1s, box-shadow .15s;
+      box-shadow: 0 2px 8px rgba(2,132,199,.25);
+    }
+    .btn-submit:hover:not(:disabled) {
+      background: var(--primary-dk);
+      box-shadow: 0 4px 14px rgba(2,132,199,.35);
+    }
+    .btn-submit:active:not(:disabled) { transform: scale(.98); }
+    .btn-submit:disabled {
+      background: #93c5fd;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* ── FEEDBACK INLINE ─────────────────────────────────────────────────── */
+    .feedback {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      min-height: 16px;
+      line-height: 1.4;
+    }
+    .feedback.is-success { color: var(--success); }
+    .feedback.is-error   { color: var(--danger);  }
+
+    /* ── TELA DE SUCESSO ─────────────────────────────────────────────────── */
+    .success-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 100;
+    }
+    .success-overlay.hidden { display: none; }
+
+    .success-card {
+      width: 100%;
+      max-width: 360px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 32px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+    .success-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--success-lt);
+      border: 1.5px solid #86efac;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .success-icon svg {
+      width: 28px;
+      height: 28px;
+      stroke: var(--success);
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .success-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .success-text {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+      max-width: 280px;
+    }
+    .btn-secondary {
+      width: 100%;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background .15s, border-color .15s;
+      margin-top: 4px;
+    }
+    .btn-secondary:hover { background: #f8fafc; border-color: #cbd5e1; }
+
+    /* ── UTILITÁRIOS ─────────────────────────────────────────────────────── */
+    .hidden { display: none !important; }
+
+    @media (max-width: 480px) {
+      body { padding: 16px 12px 40px; }
+      .card-body { padding: 18px 16px; }
+      .card-header { padding: 20px 16px 16px; }
+      .star { width: 38px; height: 38px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="review-card">
+
+    <!-- Cabeçalho -->
+    <header class="card-header">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2c-3.6 0-6 2.5-6 6.2 0 2.1.7 3.5 1.4 4.7.5.9.9 1.7.9 2.9v2.2c0 1 .8 1.8 1.8 1.8.8 0 1.5-.6 1.7-1.4l.6-3.3c.1-.4.5-.7.9-.7s.8.3.9.7l.6 3.3c.2.8.9 1.4 1.7 1.4 1 0 1.8-.8 1.8-1.8v-2.2c0-1.2.4-2 .9-2.9.7-1.2 1.4-2.6 1.4-4.7C18 4.5 15.6 2 12 2z"/>
+          </svg>
+        </div>
+        <span class="brand-name">Zen<span class="brand-accent">doc</span></span>
+      </div>
+      <div id="review-clinic-head" class="clinic-head"></div>
+      <p class="card-subtitle">Avalie seu atendimento em poucos segundos.</p>
+    </header>
+
+    <!-- Formulário -->
+    <div class="card-body">
+      <form id="review-form" novalidate>
+
+        <!-- Estrelas -->
+        <div class="field">
+          <label class="field-label">Nota do atendimento <span class="req">*</span></label>
+          <div class="stars-wrap">
+            <div id="review-stars" class="stars" role="radiogroup" aria-label="Selecione uma nota"></div>
+            <span class="star-label" id="review-star-label"></span>
+          </div>
+          <p class="field-error" data-error-for="review-rating"></p>
+        </div>
+
+        <!-- Comentário -->
+        <div class="field">
+          <label class="field-label" for="review-comment">Comentário <span class="req">*</span></label>
+          <textarea
+            id="review-comment"
+            class="field-control"
+            rows="4"
+            placeholder="Conte como foi sua experiência..."
+            maxlength="2000"
+          ></textarea>
+          <p class="field-error" data-error-for="review-comment"></p>
+        </div>
+
+        <!-- Profissional -->
+        <div class="field">
+          <label class="field-label" for="review-target">Profissional avaliado <span class="req">*</span></label>
+          <select id="review-target" class="field-control">
+            <option value="">Selecione o profissional</option>
+          </select>
+          <p class="field-error" data-error-for="review-target"></p>
+        </div>
+
+        <!-- Paciente (opcional) -->
+        <div class="field">
+          <label class="field-label" for="review-patient">Identificação do paciente</label>
+          <input
+            id="review-patient"
+            class="field-control"
+            type="text"
+            placeholder="Opcional"
+            maxlength="120"
+          >
+          <p class="field-error" data-error-for="review-patient"></p>
+        </div>
+
+        <!-- Nome do autor -->
+        <div class="field" id="review-author-field">
+          <label class="field-label" for="review-author">Seu nome <span class="req">*</span></label>
+          <input
+            id="review-author"
+            class="field-control"
+            type="text"
+            placeholder="Como você se chama?"
+            maxlength="120"
+          >
+          <p class="field-error" data-error-for="review-author"></p>
+        </div>
+
+        <!-- Anônimo -->
+        <label class="check-row">
+          <input type="checkbox" id="review-anonymous">
+          <span>Enviar avaliação anonimamente</span>
+        </label>
+
+        <!-- Consentimento -->
+        <div class="field">
+          <label class="check-row">
+            <input type="checkbox" id="review-consent">
+            <span>Concordo com o uso dos meus dados para melhoria do serviço</span>
+          </label>
+          <p class="field-error" data-error-for="review-consent"></p>
+        </div>
+
+        <!-- Honeypot anti-spam -->
+        <input id="review-hp" class="hp" autocomplete="off" tabindex="-1" aria-hidden="true">
+
+        <!-- Submit -->
+        <button id="review-submit" type="submit" class="btn-submit">
+          Enviar Avaliação
+        </button>
+
+        <!-- Feedback inline -->
+        <p id="review-feedback" class="feedback" role="status" aria-live="polite"></p>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- Tela de sucesso (fullscreen overlay) -->
+  <div id="review-success-overlay" class="success-overlay hidden" role="status" aria-live="polite">
+    <div class="success-card">
+      <div class="success-icon" id="review-success-icon">
+        <svg viewBox="0 0 24 24">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+      <h3 class="success-title">Avaliação enviada!</h3>
+      <p class="success-text">Obrigado pelo seu feedback. Ele nos ajuda a melhorar o atendimento.</p>
+      <button id="review-new" type="button" class="btn-secondary">
+        Fazer nova avaliação
+      </button>
+    </div>
+  </div>
+
+  <script src="/assets/marketing/js/review-submit.js?v=4"></script>
+</body>
+</html>

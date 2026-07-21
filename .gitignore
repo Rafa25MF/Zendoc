@@ -1,0 +1,51 @@
+# Dependencies and build output
+node_modules/
+coverage/
+dist/
+build/
+*.tsbuildinfo
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+
+# Runtime data (never publish patient or clinic information)
+/database.json
+/database-multi*.json
+/backups/
+/logs/
+/uploads/
+/storage/
+/wa-sessions/
+/.wwebjs_auth/
+/.wwebjs_cache/
+/backend/logs/*.log
+*.log
+*.out
+*.err
+
+# Local business/private documents
+/Custos.xlsx
+
+# Editor, OS and local agent metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+.agents/
+.codex/
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.swp
+~$*
+

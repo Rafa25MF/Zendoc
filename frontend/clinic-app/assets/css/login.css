@@ -1,0 +1,64 @@
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f3f4f6;
+}
+
+
+/* Imagem de fundo temtica */
+
+.bg-zendoc {
+    background-image: url('/assets/shared/assets/clinic-team.avif');
+    background-size: cover;
+    background-position: center;
+}
+
+
+/* Efeito de vidro (Glassmorphism) suave */
+
+.glass-panel {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+}
+
+
+/* Animao de entrada */
+
+.fade-in-up {
+    animation: fadeInUp 0.5s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Loader */
+
+.loader {
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #0ea5e9;
+    /* Sky-500 */
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    animation: spin 1s linear infinite;
+    display: none;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+

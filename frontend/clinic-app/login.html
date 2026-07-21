@@ -1,0 +1,192 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Zendoc</title>
+    <meta name="description" content="Acesse sua conta Zendoc para entrar no painel da clinica com autenticacao protegida e fluxo seguro de acesso.">
+    <meta name="application-name" content="Zendoc">
+    <meta name="theme-color" content="#1246F0">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/svg+xml" href="/assets/shared/assets/zendoc-logo.svg">
+    <!-- Tailwind CSS para estilização moderna e rápida -->
+    <link rel="stylesheet" href="/assets/shared/css/tailwind.min.css">
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Fonte Google: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/clinic/css/login.css">
+</head>
+
+<body class="h-screen w-full flex overflow-hidden">
+
+    <!-- Lado Esquerdo: Formulário -->
+    <div class="w-full lg:w-1/2 flex flex-col justify-center items-center p-8 bg-white relative z-10">
+        <a href="/acesso/portal-zendoc-r3v9k" class="absolute top-6 left-6 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-600 shadow-sm hover:border-sky-200 hover:text-sky-700 hover:bg-sky-50 transition-colors">
+            <i class="fa-solid fa-arrow-left text-xs"></i>
+            <span>Voltar</span>
+        </a>
+
+        <!-- Container do Formulário -->
+        <div id="login-form-wrap" class="w-full max-w-md fade-in-up">
+
+            <!-- Cabeçalho / Logo -->
+            <div class="mb-8 text-center lg:text-left">
+                <div class="inline-flex items-center gap-3 mb-4">
+                    <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-sky-100 text-sky-600">
+                        <i class="fa-solid fa-tooth text-2xl"></i>
+                    </div>
+                    <span class="text-slate-800 text-lg font-semibold tracking-tight">Zen<span class="text-sky-600">doc</span></span>
+                </div>
+                <h1 class="text-3xl font-bold text-slate-800" id="formTitle">Bem-vindo de volta</h1>
+                <p class="text-slate-500 mt-2" id="formSubtitle">Acesse sua conta da clínica para continuar.</p>
+            </div>
+
+            <!-- Formulário -->
+            <form id="loginForm" class="space-y-5">
+
+                <!-- Input Usuário (conta) -->
+                <div id="fieldUser">
+                    <label for="username" class="block text-sm font-medium text-slate-700 mb-1">Usuário ou e-mail da conta</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fa-regular fa-user text-slate-400"></i>
+                        </div>
+                        <input type="text" id="username" autocomplete="username"
+                            class="block w-full pl-10 pr-3 py-3 border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent transition-all"
+                            placeholder="usuario@conta ou usuario">
+                    </div>
+                </div>
+
+                <!-- Input Senha -->
+                <div>
+                    <label for="password" class="block text-sm font-medium text-slate-700 mb-1">Senha</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fa-solid fa-lock text-slate-400"></i>
+                        </div>
+                        <input type="password" id="password" required minlength="6" autocomplete="current-password"
+                            class="block w-full pl-10 pr-10 py-3 border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent transition-all"
+                            placeholder="••••••">
+                        <!-- Toggle Show Password -->
+                        <div id="passwordToggle" class="absolute inset-y-0 right-0 pr-3 flex items-center cursor-pointer">
+                            <i id="eyeIcon" class="fa-regular fa-eye text-slate-400 hover:text-slate-600"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botão Submit -->
+                <button type="submit" id="submitBtn"
+                    class="w-full flex justify-center items-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-sky-600 hover:bg-sky-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-sky-500 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                    <span id="btnText">Acessar Painel</span>
+                    <div id="btnLoader" class="loader ml-2"></div>
+                </button>
+
+            </form>
+        </div>
+
+        <!-- Footer -->
+        <div class="absolute bottom-4 text-center w-full">
+            <p class="text-xs text-slate-400"></p>
+        </div>
+    </div>
+
+    <!-- Lado Direito: Imagem Decorativa -->
+    <div class="hidden lg:block lg:w-1/2 bg-zendoc relative">
+        <div class="absolute inset-0 bg-sky-900/40"></div>
+        <div class="absolute top-6 left-6 flex items-center gap-3 text-white">
+        </div>
+        <div class="absolute bottom-0 left-0 right-0 p-12 text-white bg-gradient-to-t from-black/70 to-transparent">
+            <h2 class="text-4xl font-bold mb-4">Tecnologia e Cuidado</h2>
+            <p class="text-lg text-gray-200">Gerencie pacientes, consultas e tratamentos com eficiência e segurança.</p>
+        </div>
+    </div>
+
+    <!-- Notificações Toast -->
+    <div id="toast"
+        class="fixed top-5 right-5 transform translate-x-full transition-transform duration-300 z-50 bg-white border-l-4 p-4 rounded shadow-lg flex items-center gap-3 min-w-[300px]">
+        <i id="toastIcon" class="fa-solid text-xl"></i>
+        <div>
+            <h4 id="toastTitle" class="font-bold text-sm"></h4>
+            <p id="toastMessage" class="text-xs text-gray-600"></p>
+        </div>
+    </div>
+
+    <script src="/assets/clinic/js/login.js?v=20260720-password-only"></script>
+    <script nonce="{{CSP_NONCE}}">
+(function maskLoginUrl() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.has('auth')) return;
+    const token = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+    const url = new URL(window.location.href);
+    url.search = `auth=${token}`;
+    history.replaceState(null, '', url.toString());
+  } catch (_) {}
+})();
+(function() {
+  const params = new URLSearchParams(window.location.search);
+
+  // Preencher e-mail automaticamente se vier na URL
+  const emailParam = params.get('email');
+  if (emailParam) {
+    const emailInput = document.querySelector('input[type="email"], input[name="email"], #email');
+    if (emailInput) {
+      emailInput.value = decodeURIComponent(emailParam);
+      emailInput.focus();
+    }
+  }
+
+  // Mensagens de contexto conforme msg=
+  const msg = params.get('msg');
+  const msgMap = {
+    conta_criada: {
+      tipo: 'success',
+      texto: '✅ Conta criada com sucesso! Entre com o e-mail e a senha que enviamos.'
+    },
+    trial_criado: {
+      tipo: 'success',
+      texto: 'Conta criada! Faça login para começar.'
+    },
+    senha_alterada: {
+      tipo: 'success',
+      texto: '✅ Senha alterada com sucesso. Faça login com sua nova senha.'
+    },
+    sessao_expirada: {
+      tipo: 'warning',
+      texto: '⏱ Sua sessão expirou. Faça login novamente.'
+    },
+    acesso_negado: {
+      tipo: 'error',
+      texto: '🔒 Acesso encerrado. Renove sua assinatura para continuar.'
+    }
+  };
+
+  if (msg && msgMap[msg]) {
+    const m = msgMap[msg];
+    const cores = {
+      success: 'background:#f0fdf4;border:1px solid #bbf7d0;color:#15803d',
+      warning: 'background:#fffbeb;border:1px solid #fde68a;color:#92400e',
+      error:   'background:#fef2f2;border:1px solid #fecaca;color:#dc2626'
+    };
+    const banner = document.createElement('div');
+    banner.style.cssText = `${cores[m.tipo]};padding:12px 16px;border-radius:10px;font-size:14px;font-weight:500;margin-bottom:16px;text-align:center`;
+    banner.textContent = m.texto;
+    // Inserir antes do formulário de login
+    const form = document.querySelector('form') || document.querySelector('#login-form') || document.querySelector('.login-form');
+    if (form) form.insertAdjacentElement('beforebegin', banner);
+    else document.body.prepend(banner);
+  }
+})();
+    </script>
+</body>
+
+</html>
+
+
+
+
+
+
+

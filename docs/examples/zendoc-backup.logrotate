@@ -1,0 +1,19 @@
+/var/log/zendoc_backup.log {
+  daily
+  rotate 30
+  compress
+  missingok
+  notifempty
+  copytruncate
+}
+
+/var/log/backup_history.json {
+  weekly
+  rotate 12
+  compress
+  missingok
+  notifempty
+  copytruncate
+}
+
+

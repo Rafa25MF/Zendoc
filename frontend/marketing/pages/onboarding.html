@@ -1,0 +1,531 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Configuracao da clinica | Zendoc</title>
+  <meta name="description" content="Finalize a configuracao da sua clinica na Zendoc com dados operacionais, horarios de funcionamento e seguranca inicial da conta.">
+  <meta name="application-name" content="Zendoc">
+  <meta name="theme-color" content="#1246F0">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="/assets/shared/assets/zendoc-logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+    :root{
+      --bg:#f7f4f0;
+      --bg2:#efecea;
+      --white:#ffffff;
+      --ink:#0f0d0b;
+      --ink2:#3a3530;
+      --ink3:#7a736a;
+      --ink4:#b0a89e;
+      --line:#e0dbd4;
+      --blue:#1246F0;
+      --blue-dk:#0c35c2;
+      --blue-lt:#ebefff;
+      --blue-m:#c0cdfd;
+      --green:#0c6e3d;
+      --green-lt:#e5f5ec;
+      --amber:#c45c00;
+      --amber-lt:#fff0e0;
+      --r:16px;
+      --r-sm:10px;
+      --font-display:'Outfit',system-ui,sans-serif;
+      --font-body:'Inter',system-ui,sans-serif;
+    }
+    body{font-family:var(--font-body);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6;min-height:100vh}
+    nav{position:sticky;top:0;z-index:200;height:66px;display:flex;align-items:center;padding:0 32px;justify-content:space-between;background:rgba(247,244,240,.96);backdrop-filter:blur(24px);border-bottom:1px solid var(--line)}
+    .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+    .logo-icon{width:34px;height:34px;background:var(--blue);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;flex-shrink:0;box-shadow:0 4px 12px rgba(18,70,240,.28)}
+    .logo-name{font-family:var(--font-display);font-weight:700;font-size:18px;letter-spacing:-.02em}
+    .logo-accent{color:var(--blue)}
+
+    .page{max-width:980px;margin:0 auto;padding:48px 24px 80px}
+    .card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:32px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+
+    .steps{display:flex;align-items:center;gap:12px;margin-bottom:24px;flex-wrap:wrap}
+    .step{display:flex;align-items:center;gap:8px;color:var(--ink3);font-weight:600;font-size:13px}
+    .step .circle{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px}
+    .step.active{color:var(--ink)}
+    .step.active .circle{background:var(--blue);color:#fff;border-color:var(--blue)}
+    .step-line{flex:1;height:1px;background:var(--line);min-width:40px}
+
+    .title{font-family:var(--font-display);font-size:1.7rem;font-weight:700;margin-bottom:6px}
+    .subtitle{color:var(--ink3);font-size:13.5px;margin-bottom:20px}
+
+    .field{margin-bottom:16px}
+    label{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin-bottom:6px}
+    input[type="text"],input[type="email"],input[type="password"],input[type="url"],input[type="time"]{
+      width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:14px;font-family:var(--font-body);background:#fff;outline:none;transition:border .15s
+    }
+    input:focus{border-color:var(--blue)}
+    .input-error{border-color:#dc2626}
+
+    .specialties{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .spec-item{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--ink2)}
+    .spec-item input{width:14px;height:14px}
+
+    .day-list{display:flex;flex-direction:column;gap:10px}
+    .day-row{display:grid;grid-template-columns:1.2fr auto 1.6fr;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+    .day-row:last-child{border-bottom:none}
+    .day-name{font-weight:600;color:var(--ink2);font-size:13px}
+    .day-time{display:flex;align-items:center;gap:8px}
+    .day-closed{display:none;color:var(--ink4);font-size:12px}
+    .day-row.inactive .day-time{opacity:.4;pointer-events:none}
+    .day-row.inactive .day-closed{display:block}
+
+    .switch{position:relative;display:inline-block;width:46px;height:24px}
+    .switch input{opacity:0;width:0;height:0}
+    .slider{position:absolute;cursor:pointer;inset:0;background:#e3ded7;border-radius:999px;transition:.2s}
+    .slider:before{content:'';position:absolute;height:18px;width:18px;left:3px;top:3px;background:white;border-radius:50%;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+    .switch input:checked + .slider{background:var(--blue)}
+    .switch input:checked + .slider:before{transform:translateX(22px)}
+
+    .strength{display:flex;gap:6px;margin-top:8px}
+    .strength .seg{flex:1;height:6px;border-radius:999px;background:var(--bg2)}
+    .strength .seg.active.weak{background:#ef4444}
+    .strength .seg.active.medium{background:#f59e0b}
+    .strength .seg.active.strong{background:#22c55e}
+    .strength-label{font-size:12px;color:var(--ink3);margin-top:6px}
+
+    .terms{display:flex;align-items:flex-start;gap:12px;font-size:13px;color:var(--ink2);margin-top:10px;line-height:1.6;padding:14px 16px;border:1px solid #d9e2ff;background:#f8fbff;border-radius:16px}
+    .terms input{-webkit-appearance:none;appearance:none;width:22px;height:22px;min-width:22px;border:1.5px solid #b7c6f4;border-radius:7px;background:#fff;cursor:pointer;transition:all .2s;margin-top:1px}
+    .terms input:checked{background:var(--blue);border-color:var(--blue)}
+    .terms input:focus-visible{outline:3px solid rgba(18,70,240,.16);outline-offset:2px}
+    .terms a{color:var(--blue);text-decoration:none;font-weight:700}
+
+    .actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:24px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--blue);color:#fff;border:none;border-radius:12px;padding:12px 18px;font-size:14px;font-weight:700;cursor:pointer;transition:background .15s}
+    .btn:hover{background:var(--blue-dk)}
+    .btn:disabled{opacity:.7;cursor:not-allowed}
+    .btn-secondary{background:transparent;color:var(--ink2);border:1px solid var(--line)}
+    .btn-secondary:hover{background:var(--bg2)}
+
+    .form-error{color:#dc2626;font-size:12.5px;margin-top:12px;display:none}
+    .hidden{display:none}
+
+    .overlay{position:fixed;inset:0;background:#0c1a3a;color:#fff;display:none;align-items:center;justify-content:center;z-index:999}
+    .overlay-content{text-align:center}
+    .overlay-title{font-family:var(--font-display);font-size:2rem;font-weight:700;margin:12px 0 6px}
+    .overlay-sub{color:rgba(255,255,255,.7)}
+    .overlay svg{width:70px;height:70px}
+    .overlay circle{stroke:#fff;stroke-width:5;fill:none;stroke-dasharray:180;stroke-dashoffset:180;animation:draw 0.9s ease forwards}
+    .overlay path{stroke:#fff;stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:draw-check 0.6s ease 0.6s forwards}
+
+    @keyframes draw{to{stroke-dashoffset:0}}
+    @keyframes draw-check{to{stroke-dashoffset:0}}
+
+    @media(max-width:980px){
+      nav{padding:0 20px}
+      .specialties{grid-template-columns:1fr 1fr}
+      .day-row{grid-template-columns:1fr}
+      .day-time{justify-content:flex-start}
+      .actions{flex-direction:column-reverse}
+      .btn,.btn-secondary{width:100%}
+      .step-line{display:none}
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/acesso/portal-zendoc-r3v9k" class="logo">
+      <div class="logo-icon"><i class="fa-solid fa-tooth"></i></div>
+      <span class="logo-name">Zen<span class="logo-accent">doc</span></span>
+    </a>
+  </nav>
+
+  <main class="page">
+    <div class="card">
+      <div class="steps">
+        <div class="step" data-step="1"><span class="circle">1</span><span>Sua clínica</span></div>
+        <div class="step-line"></div>
+        <div class="step" data-step="2"><span class="circle">2</span><span>Horários</span></div>
+        <div class="step-line"></div>
+        <div class="step" data-step="3"><span class="circle">3</span><span>Sua senha</span></div>
+      </div>
+
+      <form id="wizard-form">
+        <div class="step-panel" data-step="1">
+          <div class="title">Sobre a clínica</div>
+          <div class="subtitle">Conte um pouco sobre o seu consultório.</div>
+          <div class="field">
+            <label for="address">Endereço completo</label>
+            <input type="text" id="address" required />
+          </div>
+          <div class="field">
+            <label for="clinicPhone">Telefone da clínica</label>
+            <input type="text" id="clinicPhone" placeholder="(00) 00000-0000" required />
+          </div>
+          <div class="field">
+            <label for="clinicSite">Site da clínica (opcional)</label>
+            <input type="url" id="clinicSite" placeholder="https://suaclinica.com.br" />
+          </div>
+          <div class="field">
+            <label>Especialidades</label>
+            <div class="specialties" id="specialties">
+              <label class="spec-item"><input type="checkbox" value="Clínico geral" />Clínico geral</label>
+              <label class="spec-item"><input type="checkbox" value="Ortodontia" />Ortodontia</label>
+              <label class="spec-item"><input type="checkbox" value="Implantodontia" />Implantodontia</label>
+              <label class="spec-item"><input type="checkbox" value="Endodontia" />Endodontia</label>
+              <label class="spec-item"><input type="checkbox" value="Periodontia" />Periodontia</label>
+              <label class="spec-item"><input type="checkbox" value="Odontopediatria" />Odontopediatria</label>
+              <label class="spec-item"><input type="checkbox" value="Prótese" />Prótese</label>
+              <label class="spec-item"><input type="checkbox" value="Cirurgia" />Cirurgia</label>
+              <label class="spec-item"><input type="checkbox" value="Estática dental" />Estática dental</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-panel hidden" data-step="2">
+          <div class="title">Horários de funcionamento</div>
+          <div class="subtitle">Defina os dias e horários em que a clínica atende.</div>
+          <div class="day-list" id="dayList">
+            <div class="day-row" data-day="seg">
+              <div class="day-name">Segunda</div>
+              <label class="switch"><input type="checkbox" /><span class="slider"></span></label>
+              <div class="day-time">
+                <input type="time" class="time-start" />
+                <span>às</span>
+                <input type="time" class="time-end" />
+              </div>
+              <div class="day-closed">Fechado</div>
+            </div>
+            <div class="day-row" data-day="ter">
+              <div class="day-name">Terça</div>
+              <label class="switch"><input type="checkbox" /><span class="slider"></span></label>
+              <div class="day-time">
+                <input type="time" class="time-start" />
+                <span>às</span>
+                <input type="time" class="time-end" />
+              </div>
+              <div class="day-closed">Fechado</div>
+            </div>
+            <div class="day-row" data-day="qua">
+              <div class="day-name">Quarta</div>
+              <label class="switch"><input type="checkbox" /><span class="slider"></span></label>
+              <div class="day-time">
+                <input type="time" class="time-start" />
+                <span>às</span>
+                <input type="time" class="time-end" />
+              </div>
+              <div class="day-closed">Fechado</div>
+            </div>
+            <div class="day-row" data-day="qui">
+              <div class="day-name">Quinta</div>
+              <label class="switch"><input type="checkbox" /><span class="slider"></span></label>
+              <div class="day-time">
+                <input type="time" class="time-start" />
+                <span>às</span>
+                <input type="time" class="time-end" />
+              </div>
+              <div class="day-closed">Fechado</div>
+            </div>
+            <div class="day-row" data-day="sex">
+              <div class="day-name">Sexta</div>
+              <label class="switch"><input type="checkbox" /><span class="slider"></span></label>
+              <div class="day-time">
+                <input type="time" class="time-start" />
+                <span>às</span>
+                <input type="time" class="time-end" />
+              </div>
+              <div class="day-closed">Fechado</div>
+            </div>
+            <div class="day-row" data-day="sab">
+              <div class="day-name">Sábado</div>
+              <label class="switch"><input type="checkbox" /><span class="slider"></span></label>
+              <div class="day-time">
+                <input type="time" class="time-start" />
+                <span>às</span>
+                <input type="time" class="time-end" />
+              </div>
+              <div class="day-closed">Fechado</div>
+            </div>
+            <div class="day-row" data-day="dom">
+              <div class="day-name">Domingo</div>
+              <label class="switch"><input type="checkbox" /><span class="slider"></span></label>
+              <div class="day-time">
+                <input type="time" class="time-start" />
+                <span>às</span>
+                <input type="time" class="time-end" />
+              </div>
+              <div class="day-closed">Fechado</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-panel hidden" data-step="3">
+          <div class="title">Crie sua senha</div>
+          <div class="subtitle">Proteja seu acesso ao painel.</div>
+          <div class="field">
+            <label for="newPassword">Nova senha</label>
+            <input type="password" id="newPassword" minlength="8" required />
+            <div class="strength" id="strengthBar">
+              <div class="seg"></div>
+              <div class="seg"></div>
+              <div class="seg"></div>
+            </div>
+            <div class="strength-label" id="strengthLabel">Força: fraca</div>
+          </div>
+          <div class="field">
+            <label for="confirmPassword">Confirmar senha</label>
+            <input type="password" id="confirmPassword" minlength="8" required />
+          </div>
+          <label class="terms"><input type="checkbox" id="terms" />Li e concordo com os <a href="/acesso/termos-zd6u3m?flow=onboarding">Termos de Uso</a>, a <a href="/acesso/politica-zd1p7k?flow=onboarding">Politica de Privacidade</a> e a <a href="/acesso/lgpd-zd5n8r?flow=onboarding">LGPD</a>.</label>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="backBtn" class="btn btn-secondary">Voltar</button>
+          <button type="button" id="nextBtn" class="btn">Próximo</button>
+        </div>
+        <div class="form-error" id="formError"></div>
+      </form>
+    </div>
+  </main>
+
+  <div class="overlay" id="successOverlay">
+    <div class="overlay-content">
+      <svg viewBox="0 0 64 64">
+        <circle cx="32" cy="32" r="28"></circle>
+        <path d="M18 33 L28 42 L46 22"></path>
+      </svg>
+      <div class="overlay-title">Tudo pronto! Sua clínica está configurada.</div>
+      <div class="overlay-sub">Redirecionando para o painel...</div>
+    </div>
+  </div>
+
+  <script nonce="{{CSP_NONCE}}">
+    const token = new URLSearchParams(window.location.search).get('token');
+    if (!token) {
+      window.location.href = '/acesso/portal-zendoc-r3v9k';
+    }
+
+    let signupEmail = '';
+
+    async function validateSignup() {
+      const res = await fetch(`/api/public/signup-status/${token}`);
+      if (!res.ok) {
+        window.location.href = `/pagamento/aguardando?token=${encodeURIComponent(token)}`;
+        return;
+      }
+      const data = await res.json();
+      if (data.status !== 'completed') {
+        window.location.href = `/pagamento/aguardando?token=${encodeURIComponent(token)}`;
+        return;
+      }
+      signupEmail = data.email || '';
+    }
+
+    const steps = Array.from(document.querySelectorAll('.step'));
+    const panels = Array.from(document.querySelectorAll('.step-panel'));
+    const backBtn = document.getElementById('backBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const formError = document.getElementById('formError');
+
+    let currentStep = 1;
+
+    function updateSteps() {
+      steps.forEach(step => {
+        const num = parseInt(step.getAttribute('data-step'));
+        step.classList.toggle('active', num === currentStep);
+      });
+      panels.forEach(panel => {
+        const num = parseInt(panel.getAttribute('data-step'));
+        panel.classList.toggle('hidden', num !== currentStep);
+      });
+      backBtn.disabled = currentStep === 1;
+      nextBtn.textContent = currentStep === 3 ? 'Concluir e acessar o painel' : 'Próximo';
+      formError.style.display = 'none';
+    }
+
+    function maskPhone(value) {
+      const digits = value.replace(/\D/g, '').slice(0, 11);
+      const d1 = digits.slice(0, 2);
+      const d2 = digits.length > 10 ? digits.slice(2, 7) : digits.slice(2, 6);
+      const d3 = digits.length > 10 ? digits.slice(7, 11) : digits.slice(6, 10);
+      let out = '';
+      if (d1) out = `(${d1}`;
+      if (d1.length === 2) out += ') ';
+      if (d2) out += d2;
+      if (d3) out += `-${d3}`;
+      return out;
+    }
+
+    function parseTimeToMinutes(t) {
+      const [h, m] = t.split(':').map(n => parseInt(n, 10));
+      if (Number.isNaN(h) || Number.isNaN(m)) return 0;
+      return h * 60 + m;
+    }
+
+    function getPasswordStrength(pw) {
+      const hasNumber = /\d/.test(pw);
+      const hasSpecial = /[^A-Za-z0-9]/.test(pw);
+      if (pw.length < 8) return 0;
+      if (hasNumber && hasSpecial) return 3;
+      if (hasNumber || hasSpecial) return 2;
+      return 1;
+    }
+
+    function updateStrengthUI() {
+      const pw = document.getElementById('newPassword').value;
+      const strength = getPasswordStrength(pw);
+      const segs = document.querySelectorAll('#strengthBar .seg');
+      segs.forEach(seg => seg.className = 'seg');
+      if (strength >= 1) segs[0].classList.add('active','weak');
+      if (strength >= 2) segs[1].classList.add('active','medium');
+      if (strength >= 3) segs[2].classList.add('active','strong');
+      const label = document.getElementById('strengthLabel');
+      if (strength <= 1) label.textContent = 'Força: fraca';
+      if (strength === 2) label.textContent = 'Força: média';
+      if (strength === 3) label.textContent = 'Força: forte';
+    }
+
+    function initDays() {
+      const defaults = {
+        seg: { active: true, start: '08:00', end: '18:00' },
+        ter: { active: true, start: '08:00', end: '18:00' },
+        qua: { active: true, start: '08:00', end: '18:00' },
+        qui: { active: true, start: '08:00', end: '18:00' },
+        sex: { active: true, start: '08:00', end: '18:00' },
+        sab: { active: true, start: '09:00', end: '13:00' },
+        dom: { active: false, start: '00:00', end: '00:00' }
+      };
+      document.querySelectorAll('.day-row').forEach(row => {
+        const key = row.getAttribute('data-day');
+        const conf = defaults[key];
+        const toggle = row.querySelector('input[type="checkbox"]');
+        const start = row.querySelector('.time-start');
+        const end = row.querySelector('.time-end');
+        toggle.checked = conf.active;
+        start.value = conf.start;
+        end.value = conf.end;
+        function applyState() {
+          row.classList.toggle('inactive', !toggle.checked);
+          start.disabled = !toggle.checked;
+          end.disabled = !toggle.checked;
+        }
+        toggle.addEventListener('change', applyState);
+        applyState();
+      });
+    }
+
+    function validateStep1() {
+      const address = document.getElementById('address').value.trim();
+      const phone = document.getElementById('clinicPhone').value.replace(/\D/g, '');
+      const selected = Array.from(document.querySelectorAll('#specialties input:checked'));
+      if (!address || !phone) return 'Preencha endereço e telefone da clínica.';
+      if (phone.length < 10) return 'Telefone inválido.';
+      if (selected.length === 0) return 'Selecione pelo menos uma especialidade.';
+      return '';
+    }
+
+    function validateStep2() {
+      let error = '';
+      document.querySelectorAll('.day-row').forEach(row => {
+        const toggle = row.querySelector('input[type="checkbox"]');
+        if (!toggle.checked) return;
+        const start = row.querySelector('.time-start').value;
+        const end = row.querySelector('.time-end').value;
+        if (!start || !end) error = 'Preencha horários para todos os dias ativos.';
+        const s = parseTimeToMinutes(start);
+        const e = parseTimeToMinutes(end);
+        if (e <= s) error = 'Horário final deve ser maior que o inicial.';
+      });
+      return error;
+    }
+
+    function validateStep3() {
+      const pw = document.getElementById('newPassword').value;
+      const confirm = document.getElementById('confirmPassword').value;
+      const strength = getPasswordStrength(pw);
+      if (strength < 2) return 'A senha deve ser no mínimo média (8+ caracteres e número ou especial).';
+      if (pw !== confirm) return 'As senhas não conferem.';
+      if (!document.getElementById('terms').checked) return 'Você precisa aceitar os termos para continuar.';
+      return '';
+    }
+
+    async function submitWizard() {
+      const address = document.getElementById('address').value.trim();
+      const phone = document.getElementById('clinicPhone').value.trim();
+      const site = document.getElementById('clinicSite').value.trim();
+      const specialties = Array.from(document.querySelectorAll('#specialties input:checked')).map(i => i.value);
+
+      const hours = {};
+      document.querySelectorAll('.day-row').forEach(row => {
+        const key = row.getAttribute('data-day');
+        const toggle = row.querySelector('input[type="checkbox"]');
+        const start = row.querySelector('.time-start').value || '00:00';
+        const end = row.querySelector('.time-end').value || '00:00';
+        hours[key] = { active: toggle.checked, start, end };
+      });
+
+      const clinicInfo = { address, phone, site, specialties };
+      const newPassword = document.getElementById('newPassword').value;
+
+      nextBtn.disabled = true;
+      backBtn.disabled = true;
+
+      try {
+        const res = await fetch('/api/public/complete-clinic-setup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ signupToken: token, clinicInfo, hours, newPassword })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Erro ao concluir cadastro');
+        const email = data.email || signupEmail || '';
+        document.getElementById('successOverlay').style.display = 'flex';
+        setTimeout(() => {
+          const q = `email=${encodeURIComponent(email)}&msg=conta_criada`;
+          window.location.href = `/acesso/entrar-zendoc-zd8c1t?${q}`;
+        }, 2000);
+      } catch (err) {
+        formError.textContent = err.message;
+        formError.style.display = 'block';
+        nextBtn.disabled = false;
+        backBtn.disabled = currentStep === 1;
+      }
+    }
+
+    backBtn.addEventListener('click', () => {
+      if (currentStep > 1) currentStep -= 1;
+      updateSteps();
+    });
+
+    nextBtn.addEventListener('click', async () => {
+      let err = '';
+      if (currentStep === 1) err = validateStep1();
+      if (currentStep === 2) err = validateStep2();
+      if (currentStep === 3) err = validateStep3();
+      if (err) {
+        formError.textContent = err;
+        formError.style.display = 'block';
+        return;
+      }
+      if (currentStep < 3) {
+        currentStep += 1;
+        updateSteps();
+      } else {
+        await submitWizard();
+      }
+    });
+
+    document.getElementById('clinicPhone').addEventListener('input', (e) => {
+      const start = e.target.selectionStart;
+      e.target.value = maskPhone(e.target.value);
+      e.target.setSelectionRange(start, start);
+    });
+
+    document.getElementById('newPassword').addEventListener('input', updateStrengthUI);
+
+    validateSignup();
+    initDays();
+    updateStrengthUI();
+    updateSteps();
+  </script>
+</body>
+</html>

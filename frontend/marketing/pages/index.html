@@ -1,0 +1,1099 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zendoc | Plataforma de gestao para clinicas odontologicas</title>
+<meta name="description" content="Zendoc e a plataforma de gestao para clinicas odontologicas com agenda, pacientes, prontuario, automacoes e operacao organizada em um unico sistema.">
+<meta name="application-name" content="Zendoc">
+<meta name="theme-color" content="#1246F0">
+<link rel="icon" type="image/svg+xml" href="/assets/shared/assets/zendoc-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+:root{
+  --bg:#f7f4f0;
+  --bg2:#efecea;
+  --white:#ffffff;
+  --ink:#0f0d0b;
+  --ink2:#3a3530;
+  --ink3:#7a736a;
+  --ink4:#b0a89e;
+  --line:#e0dbd4;
+  --blue:#1246F0;
+  --blue-dk:#0c35c2;
+  --brand-blue:#1e40af;
+  --brand-blue-dk:#1b3b9c;
+  --blue-lt:#ebefff;
+  --blue-m:#c0cdfd;
+  --green:#0c6e3d;
+  --green-lt:#e5f5ec;
+  --amber:#c45c00;
+  --amber-lt:#fff0e0;
+  --r:16px;
+  --r-sm:10px;
+  --font-display:'Outfit',system-ui,sans-serif;
+  --font-body:'Inter',system-ui,sans-serif;
+}
+body{font-family:var(--font-body);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6;overflow-x:hidden}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:66px;display:flex;align-items:center;padding:0 40px;justify-content:space-between;transition:all .35s}
+nav.scrolled{background:rgba(247,244,240,.96);backdrop-filter:blur(24px);border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo-icon{width:34px;height:34px;background:var(--brand-blue);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;flex-shrink:0;box-shadow:0 2px 6px rgba(30,64,175,.18)}
+.logo-accent{color:var(--brand-blue)}
+.logo-name{font-family:var(--font-display);font-weight:700;font-size:18px;letter-spacing:-.02em}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{font-size:13.5px;font-weight:500;color:var(--ink3);text-decoration:none;transition:color .15s}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{background:var(--ink);color:#fff!important;padding:9px 20px;border-radius:var(--r-sm);font-weight:600!important;transition:background .15s!important}
+.nav-cta:hover{background:#2a2018!important}
+
+.hero-wrap{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:110px 24px 60px;text-align:center;position:relative;overflow:hidden}
+.hero-grain{position:absolute;inset:0;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px;pointer-events:none}
+.hero-glow{position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:900px;height:600px;background:radial-gradient(ellipse at center,rgba(18,70,240,.09) 0%,transparent 68%);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--white);border:1px solid var(--line);border-radius:100px;padding:7px 16px 7px 9px;font-size:12.5px;font-weight:600;color:var(--ink2);margin-bottom:32px;box-shadow:0 2px 12px rgba(0,0,0,.07)}
+.hero-badge-dot{width:22px;height:22px;border-radius:50%;background:var(--blue-lt);display:flex;align-items:center;justify-content:center;color:var(--blue)}
+.hero-badge-dot i{font-size:9px}
+.hero-social-proof{display:inline-flex;align-items:center;gap:16px;background:rgba(255,255,255,.92);border:1px solid rgba(18,70,240,.12);border-radius:999px;padding:11px 22px 11px 12px;box-shadow:0 18px 44px rgba(15,13,11,.08);margin-bottom:18px;backdrop-filter:blur(14px)}
+.hero-social-avatars{display:flex;align-items:center;padding-right:4px}
+.hero-social-avatar{width:44px;height:44px;border-radius:50%;border:3px solid rgba(255,255,255,.96);margin-left:-10px;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:15px;font-weight:800;color:#fff;box-shadow:0 8px 18px rgba(15,13,11,.14)}
+.hero-social-avatar:first-child{margin-left:0}
+.hero-social-avatar:nth-child(1){background:linear-gradient(135deg,#123caa,#3b82f6)}
+.hero-social-avatar:nth-child(2){background:linear-gradient(135deg,#0f766e,#34d399)}
+.hero-social-avatar:nth-child(3){background:linear-gradient(135deg,#7c3aed,#c084fc)}
+.hero-social-avatar:nth-child(4){background:linear-gradient(135deg,#c2410c,#fb923c)}
+.hero-social-copy{display:flex;align-items:center;gap:12px;color:var(--ink)}
+.hero-social-dot{width:12px;height:12px;border-radius:50%;background:var(--brand-blue);box-shadow:0 0 0 5px rgba(30,64,175,.1)}
+.hero-social-text{font-family:var(--font-display);font-size:clamp(1rem,2vw,1.55rem);font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.hero-social-text strong{color:var(--brand-blue)}
+
+h1{font-family:var(--font-display);font-weight:800;font-size:clamp(2.9rem,6.8vw,5.2rem);line-height:1.04;letter-spacing:-.03em;color:var(--ink);margin-bottom:24px;max-width:860px}
+h1 .accent{color:var(--blue);position:relative;display:inline-block}
+h1 .accent::after{content:'';position:absolute;left:0;bottom:-2px;width:100%;height:2px;background:var(--blue);border-radius:2px;opacity:.3}
+h2{font-family:var(--font-display);font-weight:700;font-size:clamp(1.9rem,3.8vw,2.9rem);letter-spacing:-.025em;line-height:1.1;color:var(--ink)}
+h2 em{font-style:normal;font-weight:700;color:var(--blue)}
+
+.hero-sub{font-size:1.05rem;color:var(--ink2);max-width:500px;margin:0 auto 44px;line-height:1.78;font-weight:300}
+.hero-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:64px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:14px 28px;border-radius:var(--r-sm);text-decoration:none;transition:all .2s;border:none;cursor:pointer;font-family:var(--font-body);letter-spacing:.01em}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 4px 16px rgba(18,70,240,.25)}
+.btn-primary:hover{background:var(--blue-dk);transform:translateY(-2px);box-shadow:0 10px 28px rgba(18,70,240,.32)}
+.btn-ghost{background:var(--white);color:var(--ink2);border:1px solid var(--line);box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.btn-ghost:hover{border-color:#c0b8b0;color:var(--ink);box-shadow:0 3px 10px rgba(0,0,0,.1)}
+.hero-stats{display:flex;align-items:center;justify-content:center;gap:44px;padding-top:44px;border-top:1px solid var(--line)}
+.hs{display:flex;flex-direction:column;gap:3px;align-items:center}
+.hs-num{font-family:var(--font-display);font-size:2.2rem;font-weight:700;letter-spacing:-.03em;color:var(--ink);line-height:1}
+.hs-lbl{font-size:12px;color:var(--ink3);letter-spacing:.02em}
+.hs-sep{width:1px;height:38px;background:var(--line)}
+
+.hero-mockup{width:100%;max-width:1020px;margin:0 auto 64px;border-radius:22px;border:1px solid var(--line);overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.12),0 0 0 1px rgba(0,0,0,.03);background:var(--white);position:relative}
+.hero-mockup::before{content:'';position:absolute;inset:0;border-radius:22px;pointer-events:none;z-index:1;background:linear-gradient(to bottom,transparent 55%,rgba(247,244,240,.92) 100%)}
+.mock-browser-bar{background:#f0ebe3;padding:13px 18px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
+.mock-dots{display:flex;gap:5px}
+.mock-dot{width:11px;height:11px;border-radius:50%}
+.mock-dot-r{background:#ff5f57}
+.mock-dot-y{background:#ffbd2e}
+.mock-dot-g{background:#28ca41}
+.mock-url{flex:1;background:var(--white);border-radius:7px;padding:5px 14px;font-size:11px;color:var(--ink3);text-align:center;border:1px solid var(--line);max-width:360px;margin:0 auto}
+
+.ticker{overflow:hidden;background:var(--blue);padding:13px 0}
+.ticker-track{display:flex;white-space:nowrap;animation:tick 30s linear infinite}
+@keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.ticker-item{display:inline-flex;align-items:center;gap:8px;padding:0 28px;font-size:11.5px;font-weight:600;color:rgba(255,255,255,.72);letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+.ticker-item i{font-size:10px;color:rgba(255,255,255,.45)}
+.ticker-sep{display:inline-block;width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.22);margin:0 6px;vertical-align:middle}
+
+.section{max-width:1100px;margin:0 auto;padding:100px 24px}
+.s-eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+.s-sub{margin-top:16px;font-size:15px;color:var(--ink2);max-width:480px;line-height:1.78;font-weight:300}
+.tc{text-align:center}.tc .s-sub{margin-left:auto;margin-right:auto}
+
+.feat-section{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.feat-row{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;padding:96px 48px;max-width:1160px;margin:0 auto}
+.feat-row+.feat-row{border-top:1px solid var(--line)}
+.feat-row.rev{direction:rtl}.feat-row.rev>*{direction:ltr}
+.feat-copy .s-eyebrow{display:block}
+.feat-copy h2{font-size:clamp(1.7rem,2.9vw,2.5rem);margin:10px 0 18px}
+.feat-copy p{font-size:14px;color:var(--ink2);line-height:1.82;max-width:400px;font-weight:300}
+.feat-list{list-style:none;margin-top:26px;display:flex;flex-direction:column;gap:13px}
+.feat-list li{display:flex;align-items:flex-start;gap:11px;font-size:13.5px;color:var(--ink2);line-height:1.5}
+.feat-list li .ico{width:20px;height:20px;border-radius:6px;background:var(--green-lt);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.feat-list li .ico i{font-size:9px;color:var(--green)}
+.feat-visual{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:0 16px 48px rgba(0,0,0,.09);background:var(--white)}
+
+/* mockup dashboard */
+.md-shell{background:#f2f5f9;font-family:var(--font-body);font-size:12px}
+.md-topbar{background:#fff;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e8ecf0}
+.md-brand{display:flex;align-items:center;gap:7px}
+.md-brand-icon{width:24px;height:24px;background:var(--brand-blue);border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px}
+.md-brand-accent{color:var(--brand-blue)}
+.md-brand-name{font-family:var(--font-display);font-weight:700;font-size:13px;color:#0f0d0b;letter-spacing:-.01em}
+.md-clinic-pill{background:#f0f4f8;border:1px solid #e2e8f0;border-radius:100px;padding:3px 10px 3px 6px;display:flex;align-items:center;gap:5px;font-size:10px;color:#3a3530;font-weight:500}
+.md-clinic-dot{width:7px;height:7px;border-radius:50%;background:#22c55e}
+.md-topbar-r{display:flex;align-items:center;gap:8px}
+.md-notif{width:26px;height:26px;border-radius:7px;background:#f0f4f8;display:flex;align-items:center;justify-content:center;color:#7a756e;font-size:11px;position:relative}
+.md-notif-badge{position:absolute;top:3px;right:3px;width:7px;height:7px;background:#ef4444;border-radius:50%;border:1.5px solid #fff}
+.md-av{width:26px;height:26px;border-radius:50%;background:var(--brand-blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700}
+.md-body{padding:14px}
+.md-hi{font-family:var(--font-display);font-size:15px;font-weight:700;color:#0f0d0b;margin-bottom:12px;letter-spacing:-.01em}
+.md-hi span{color:#1246F0;font-style:italic}
+.md-mods{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 10px}
+.md-mod{font-size:8px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;padding:3px 8px;border-radius:999px;border:1px solid #e2e8f0;background:#f8fafc;color:#64748b;display:inline-flex;align-items:center;gap:4px}
+.md-mod i{font-size:8px}
+.md-mod.on{background:#ebefff;border-color:#c7d2fe;color:#1246F0}
+.md-mod.ai{background:#ecfeff;border-color:#bae6fd;color:#0284c7}
+.md-mod.wa{background:#ecfdf5;border-color:#a7f3d0;color:#0f766e}
+
+.md-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.md-card{background:#fff;border-radius:10px;padding:10px 12px;border:1px solid #e8ecf0}
+.md-clabel{font-size:8px;text-transform:uppercase;letter-spacing:.06em;color:#94a3b8;font-weight:700;margin-bottom:5px}
+.md-cval{font-size:20px;font-weight:800;line-height:1;font-family:var(--font-display)}
+.md-csub{font-size:8px;color:#94a3b8;margin-top:3px;display:flex;align-items:center;gap:3px}
+.md-csub .up{color:#16a34a}
+.md-csub .dn{color:#dc2626}
+.c-blue{color:#1246F0}.c-green{color:#16a34a}.c-amber{color:#d97706}.c-red{color:#dc2626}
+.md-cols{display:grid;grid-template-columns:1.5fr 1fr;gap:8px}
+.md-panel{background:#fff;border-radius:10px;border:1px solid #e8ecf0;overflow:hidden}
+.md-panel-hd{padding:9px 12px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f1f5f9}
+.md-panel-title{font-size:10px;font-weight:700;color:#0f0d0b}
+.md-panel-link{font-size:9px;color:#1246F0;font-weight:600;cursor:pointer}
+.md-appt{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid #f8fafc}
+.md-appt:last-child{border:none}
+.md-time{font-size:9px;font-weight:700;color:#64748b;min-width:32px}
+.md-adot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.md-appt-info{flex:1;min-width:0}
+.md-appt-name{font-size:10px;font-weight:600;color:#0f0d0b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.md-appt-proc{font-size:9px;color:#94a3b8}
+.md-badge{font-size:8px;padding:2px 7px;border-radius:100px;font-weight:700;flex-shrink:0}
+.b-ok{background:#dcfce7;color:#15803d}.b-nd{background:#fef9c3;color:#854d0e}.b-done{background:#ede9fe;color:#7c3aed}
+.md-chart{padding:10px 12px 8px}
+.md-chart-label{font-size:9px;color:#94a3b8;margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.md-bars{display:flex;align-items:flex-end;gap:3px;height:48px}
+.md-bar{flex:1;border-radius:4px 4px 0 0}
+.md-bar-days{display:flex;justify-content:space-between;margin-top:3px}
+.md-bar-day{font-size:7px;color:#94a3b8;flex:1;text-align:center}
+.md-ia-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #f8fafc}
+.md-ia-row:last-child{border:none}
+.md-ia-lbl{font-size:9px;color:#64748b}
+.md-ia-val{font-size:11px;font-weight:700;color:#0f0d0b}
+.md-pbar{height:3px;background:#f1f5f9;border-radius:2px;overflow:hidden;margin:3px 0 6px}
+.md-pfill{height:100%;border-radius:2px}
+
+/* whatsapp */
+.wa-shell{background:#111b21;font-family:var(--font-body)}
+.wa-hd{background:#202c33;padding:12px 14px;display:flex;align-items:center;gap:10px}
+.wa-av{width:36px;height:36px;border-radius:50%;background:#00a884;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff;font-weight:700;flex-shrink:0}
+.wa-info-name{font-size:12px;font-weight:600;color:#e9edef}
+.wa-info-status{font-size:10px;color:#8696a0;display:flex;align-items:center;gap:4px}
+.wa-info-status i{font-size:8px;color:#00a884}
+.wa-icons{margin-left:auto;display:flex;gap:14px;color:#aebac1;font-size:14px}
+.wa-body{background:#0b141a;padding:12px;display:flex;flex-direction:column;gap:7px;min-height:300px;background-image:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M0 0h40v40H0zm40 40h40v40H40z'/%3E%3C/g%3E%3C/svg%3E")}
+.wa-msg{max-width:82%;position:relative}
+.wa-msg-in{align-self:flex-start}.wa-msg-out{align-self:flex-end}
+.wa-bubble{padding:8px 10px 18px;border-radius:8px;font-size:11.5px;line-height:1.45;color:#e9edef;position:relative}
+.wa-bubble-in{background:#202c33;border-radius:0 8px 8px 8px}
+.wa-bubble-out{background:#005c4b;border-radius:8px 8px 0 8px}
+.wa-bubble-ai{background:#1a2b35;border-left:3px solid #1246F0;border-radius:0 8px 8px 8px}
+.wa-time{position:absolute;bottom:4px;right:8px;font-size:8px;color:rgba(134,150,160,.7);display:flex;align-items:center;gap:3px}
+.wa-time i{color:#53bdeb;font-size:9px}
+.wa-ai-label{display:inline-flex;align-items:center;gap:4px;background:rgba(18,70,240,.15);border:1px solid rgba(18,70,240,.25);color:#90abfd;font-size:9px;font-weight:700;padding:2px 8px;border-radius:100px;margin-bottom:3px;letter-spacing:.04em}
+.wa-input{background:#202c33;padding:9px 14px;display:flex;gap:10px;align-items:center}
+.wa-input-box{flex:1;background:#2a3942;border-radius:20px;padding:7px 14px;font-size:10px;color:#8696a0}
+.wa-send-btn{width:32px;height:32px;background:#00a884;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px}
+.wa-typing{display:flex;align-items:center;gap:3px;padding:8px 12px;background:#202c33;border-radius:0 8px 8px 8px;width:fit-content}
+.wa-typing span{width:5px;height:5px;border-radius:50%;background:#8696a0}
+.wa-typing span:nth-child(1){animation:blink 1.2s .0s infinite}
+.wa-typing span:nth-child(2){animation:blink 1.2s .2s infinite}
+.wa-typing span:nth-child(3){animation:blink 1.2s .4s infinite}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+
+/* odontograma */
+.od-shell{background:#fff;font-family:var(--font-body)}
+.od-hd{padding:14px 16px;border-bottom:1px solid #e8ecf0;display:flex;align-items:center;justify-content:space-between}
+.od-patient{font-family:var(--font-display);font-size:14px;font-weight:700;color:#0f0d0b;letter-spacing:-.01em}
+.od-sub{font-size:10px;color:#94a3b8;margin-top:1px}
+.od-status{font-size:9px;background:#dcfce7;color:#15803d;padding:3px 10px;border-radius:100px;font-weight:700}
+.od-tabs{display:flex;gap:1px;background:#f8fafc;padding:0 16px;border-bottom:1px solid #e8ecf0}
+.od-tab{font-size:10px;font-weight:500;padding:8px 12px;color:#94a3b8;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.od-tab.on{color:#1246F0;border-bottom-color:#1246F0;font-weight:700}
+.od-body{padding:14px 16px}
+.od-row-label{font-size:8px;color:#94a3b8;text-align:center;margin-bottom:5px;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.od-row{display:flex;justify-content:center;gap:3px;margin-bottom:3px}
+.od-tooth{width:24px;height:28px;border:1.5px solid #e2e8f0;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:7px;font-weight:700;color:#94a3b8;background:#fff;cursor:pointer;transition:all .15s}
+.od-tooth:hover{border-color:#1246F0;background:#eff2ff}
+.od-tooth.ok{border-color:#1246F0;background:#eff2ff;color:#1246F0}
+.od-tooth.ext{border-color:#ef4444;background:#fef2f2;color:#ef4444}
+.od-tooth.crown{border-color:#8b5cf6;background:#f5f3ff;color:#8b5cf6}
+.od-tooth.carie{border-color:#f59e0b;background:#fffbeb;color:#d97706}
+.od-divider{border:none;border-top:1.5px dashed #e2e8f0;margin:5px 0}
+.od-legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.od-leg{display:flex;align-items:center;gap:4px;font-size:8px;color:#64748b}
+.od-leg-sq{width:9px;height:9px;border-radius:2px;border:1.5px solid}
+.od-evos{margin-top:12px;border-top:1px solid #f1f5f9;padding-top:10px}
+.od-evo-title{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8;margin-bottom:7px}
+.od-evo{display:flex;gap:9px;padding:5px 0;border-bottom:1px solid #f8fafc}
+.od-evo:last-child{border:none}
+.od-evo-date{font-size:8px;color:#cbd5e1;min-width:44px}
+.od-evo-text{font-size:9px;color:#334155;line-height:1.4}
+.od-evo-dr{font-size:8px;color:#1246F0;font-weight:700;margin-top:1px}
+
+/* financeiro */
+.fin-shell{background:#fff;font-family:var(--font-body)}
+.fin-hd{padding:14px 16px;border-bottom:1px solid #e8ecf0;display:flex;align-items:center;justify-content:space-between}
+.fin-title{font-family:var(--font-display);font-size:14px;font-weight:700;color:#0f0d0b;letter-spacing:-.01em}
+.fin-filters{display:flex;gap:4px}
+.fin-f{font-size:9px;padding:4px 10px;border-radius:6px;cursor:pointer;font-weight:600}
+.fin-f.on{background:#eff2ff;color:#1246F0;border:1px solid #c7d2fe}
+.fin-f.off{background:#f8fafc;color:#64748b;border:1px solid #e2e8f0}
+.fin-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 16px}
+.fin-card{background:#f8fafc;border-radius:10px;padding:10px 12px;border:1px solid #e8ecf0}
+.fin-card-label{font-size:8px;text-transform:uppercase;letter-spacing:.06em;color:#94a3b8;font-weight:700;margin-bottom:4px}
+.fin-card-val{font-family:var(--font-display);font-size:18px;font-weight:800;line-height:1}
+.fin-table{margin:0 16px 14px;border-radius:10px;border:1px solid #e8ecf0;overflow:hidden}
+.fin-thead{display:grid;grid-template-columns:1fr 70px 68px 58px;background:#f8fafc;padding:7px 12px;border-bottom:1px solid #e8ecf0}
+.fin-thead span{font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#94a3b8}
+.fin-tr{display:grid;grid-template-columns:1fr 70px 68px 58px;padding:8px 12px;border-bottom:1px solid #f8fafc;align-items:center}
+.fin-tr:last-child{border:none}
+.fin-tr-name{font-size:10px;font-weight:600;color:#0f0d0b}
+.fin-tr-desc{font-size:8px;color:#94a3b8}
+.fin-tr-date{font-size:9px;color:#64748b}
+.fin-tr-val{font-size:10px;font-weight:700;color:#0f0d0b}
+.fin-badge{font-size:8px;padding:2px 7px;border-radius:100px;font-weight:700}
+.fb-ok{background:#dcfce7;color:#15803d}.fb-pend{background:#fef9c3;color:#854d0e}.fb-late{background:#fee2e2;color:#dc2626}
+
+/* proof strip */
+.proof-strip{background:var(--ink);padding:80px 24px}
+.proof-strip-inner{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
+.ps-item{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.ps-num{font-family:var(--font-display);font-size:3.6rem;font-weight:800;color:#fff;letter-spacing:-.04em;line-height:1}
+.ps-num span{font-size:1.6rem;color:rgba(255,255,255,.35)}
+.ps-lbl{font-size:13px;color:rgba(255,255,255,.45);font-weight:300;line-height:1.6}
+
+/* pricing */
+.pricing-section{border-top:1px solid var(--line)}
+.plans-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
+.plan{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:30px 24px 26px;position:relative;transition:box-shadow .2s,transform .2s;display:flex;flex-direction:column}
+.plan:hover{box-shadow:0 10px 32px rgba(0,0,0,.09);transform:translateY(-3px)}
+.plan.hl{border:1.5px solid var(--blue);box-shadow:0 6px 24px rgba(18,70,240,.12)}
+.plan-tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--blue);color:#fff;font-size:10px;font-weight:700;padding:4px 16px;border-radius:100px;white-space:nowrap;letter-spacing:.07em;text-transform:uppercase;box-shadow:0 4px 12px rgba(18,70,240,.3)}
+.plan-tier{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin-bottom:16px}
+.plan-price-row{display:flex;align-items:baseline;gap:3px;margin-bottom:6px}
+.plan-r{font-size:14px;color:var(--ink3);margin-top:5px;font-weight:400}
+.plan-p{font-family:var(--font-display);font-size:3rem;font-weight:800;letter-spacing:-.04em;color:var(--ink);line-height:1}
+.plan-mo{font-size:13px;color:var(--ink3);margin-left:2px}
+.plan-desc{font-size:12.5px;color:var(--ink3);margin-bottom:20px;line-height:1.55;font-weight:300}
+.plan-limit{display:flex;align-items:center;gap:6px;background:var(--blue-lt);color:var(--blue);font-size:11px;font-weight:700;padding:8px 12px;border-radius:8px;margin-bottom:20px}
+.plan-limit i{font-size:10px}
+.plan-feats{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:26px;flex:1}
+.plan-feats li{display:flex;align-items:flex-start;gap:9px;font-size:12.5px;color:var(--ink2);line-height:1.4}
+.plan-feats li .ic{width:15px;flex-shrink:0;margin-top:1px}
+.plan-feats li .ic-yes{color:var(--green);font-size:10px}
+.plan-feats li .ic-no{color:var(--line);font-size:11px}
+.plan-feats li.off{color:var(--ink4)}
+.btn-plan{display:block;width:100%;text-align:center;padding:13px;border-radius:var(--r-sm);font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;transition:all .18s;font-family:var(--font-body);letter-spacing:.01em;border:none;margin-top:auto}
+.bp-ghost{background:transparent;border:1px solid var(--line);color:var(--ink2)}
+.bp-ghost:hover{background:var(--bg2);color:var(--ink);border-color:#b0a89e}
+.bp-blue{background:var(--blue);color:#fff}
+.bp-blue:hover{background:var(--blue-dk);box-shadow:0 6px 20px rgba(18,70,240,.32)}
+.guarantee-row{display:flex;align-items:center;justify-content:center;gap:28px;margin-top:40px;flex-wrap:wrap}
+.gr-item{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--ink3)}
+.gr-item i{font-size:13px}
+
+/* testimonials */
+.testi-section{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px}
+.testi{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:30px;transition:box-shadow .2s,transform .2s}
+.testi:hover{box-shadow:0 8px 24px rgba(0,0,0,.08);transform:translateY(-2px)}
+.testi-stars{display:flex;gap:2px;color:#f59e0b;font-size:12px;margin-bottom:16px}
+.testi-q{font-family:var(--font-display);font-size:3rem;color:var(--line);margin-bottom:6px;line-height:1;font-weight:800}
+.testi-text{font-size:13.5px;line-height:1.78;color:var(--ink2);margin-bottom:24px;font-weight:400}
+.testi-author{display:flex;align-items:center;gap:10px}
+.testi-av{width:38px;height:38px;border-radius:50%;background:var(--blue-lt);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;font-family:var(--font-display)}
+.testi-name{font-size:13px;font-weight:600;color:var(--ink)}
+.testi-role{font-size:11px;color:var(--ink3)}
+
+/* faq */
+.faq-wrap{max-width:700px;margin:56px auto 0}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;cursor:pointer;font-size:15px;font-weight:500;color:var(--ink);list-style:none;user-select:none}
+.faq-q::-webkit-details-marker{display:none}
+.faq-icon{width:24px;height:24px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--ink3);flex-shrink:0;transition:all .2s}
+details[open] .faq-icon{background:var(--blue);border-color:var(--blue);color:#fff;transform:rotate(45deg)}
+.faq-a{padding:0 0 22px;font-size:14px;line-height:1.78;color:var(--ink2);font-weight:300;max-width:580px}
+
+/* cta */
+.cta-section{background:var(--ink);overflow:hidden;position:relative}
+.cta-bg-grid{position:absolute;inset:0;opacity:.04;background-image:linear-gradient(var(--bg2) 1px,transparent 1px),linear-gradient(90deg,var(--bg2) 1px,transparent 1px);background-size:48px 48px}
+.cta-inner{max-width:720px;margin:0 auto;padding:108px 24px;text-align:center;position:relative;z-index:1}
+.cta-inner h2{color:#fff;margin-bottom:18px}
+.cta-inner p{color:rgba(255,255,255,.42);margin-bottom:44px;font-size:15px;font-weight:300}
+.btn-white{background:#fff;color:var(--ink)}
+.btn-white:hover{background:#f0ece6;transform:translateY(-2px)}
+.btn-dim{background:rgba(255,255,255,.07);color:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.1)}
+.btn-dim:hover{background:rgba(255,255,255,.12);color:rgba(255,255,255,.85)}
+
+footer{border-top:1px solid var(--line);padding:30px 40px}
+.footer-inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.footer-inner p{font-size:12px;color:var(--ink4)}
+.footer-links{display:flex;gap:24px;list-style:none}
+.footer-links a{font-size:12px;color:var(--ink3);text-decoration:none}
+.footer-links a:hover{color:var(--ink)}
+
+.value-section{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.value-grid,.profile-proof-grid,.objection-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+.value-card,.profile-proof-card,.objection-card,.roi-shell{border:1px solid var(--line);border-radius:18px;background:#fff;padding:22px;box-shadow:0 10px 24px rgba(0,0,0,.05)}
+.value-card .tag,.profile-proof-card .tag,.objection-card .tag{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border-radius:999px;background:var(--blue-lt);color:var(--blue);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.value-card h3,.profile-proof-card h3,.objection-card h3{font-family:var(--font-display);font-size:1.1rem;letter-spacing:-.02em;color:var(--ink);margin:14px 0 10px}
+.value-card p,.profile-proof-card p,.objection-card p{font-size:14px;color:var(--ink2);line-height:1.75;font-weight:300}
+.before-after{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
+.before-after-card{border:1px solid var(--line);border-radius:18px;padding:24px;background:#fff;box-shadow:0 12px 28px rgba(0,0,0,.05)}
+.before-after-card.bad{background:#fffaf7}
+.before-after-card.good{background:#f7fbff}
+.before-after-card h3{font-family:var(--font-display);font-size:1.15rem;letter-spacing:-.02em}
+.before-after-card ul{list-style:none;display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.before-after-card li{display:flex;gap:10px;font-size:14px;color:var(--ink2);line-height:1.6}
+.before-after-card li i{margin-top:3px}
+.roi-shell{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:center;margin-top:34px;background:linear-gradient(145deg,#ffffff 0%,#f7fbff 100%)}
+.roi-copy p{font-size:14px;color:var(--ink2);line-height:1.75;font-weight:300}
+.roi-controls{display:grid;gap:14px}
+.roi-row label{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--ink2);font-weight:600;margin-bottom:8px}
+.roi-row input{width:100%}
+.roi-result{border:1px solid #c7d2fe;background:#eff6ff;border-radius:18px;padding:20px}
+.roi-number{font-family:var(--font-display);font-size:2.15rem;font-weight:800;letter-spacing:-.03em;color:var(--blue);line-height:1}
+.roi-list{list-style:none;display:grid;gap:10px;margin-top:16px}
+.roi-list li{display:flex;align-items:flex-start;gap:9px;font-size:13px;color:var(--ink2)}
+.roi-list i{color:var(--green);margin-top:3px}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal-delay-1{transition-delay:.08s}
+.reveal-delay-2{transition-delay:.18s}
+.reveal-delay-3{transition-delay:.28s}
+
+@media(max-width:1000px){
+  .feat-row{grid-template-columns:1fr;gap:36px;padding:60px 24px}
+  .feat-row.rev{direction:ltr}.feat-row.rev>*{direction:ltr}
+  .plans-grid{grid-template-columns:1fr 1fr}
+  .testi-grid{grid-template-columns:1fr}
+  .md-grid{grid-template-columns:repeat(2,1fr)}
+  .md-cols{grid-template-columns:1fr}
+  .proof-strip-inner{grid-template-columns:1fr 1fr;gap:28px}
+  .value-grid,.profile-proof-grid,.objection-grid,.before-after,.roi-shell{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  nav{padding:0 20px}
+  .nav-links a:not(.nav-cta){display:none}
+  .hero-social-proof{gap:12px;padding:10px 16px 10px 10px}
+  .hero-social-avatar{width:38px;height:38px;font-size:12px;border-width:2px;margin-left:-8px}
+  .hero-social-copy{gap:10px}
+  .hero-social-dot{width:10px;height:10px}
+  .hero-social-text{font-size:.95rem;letter-spacing:.05em}
+  .plans-grid{grid-template-columns:1fr}
+  .hero-stats{gap:22px;flex-wrap:wrap}
+  .hs-sep{display:none}
+  .proof-strip-inner{grid-template-columns:1fr;gap:24px}
+  .fin-cards{grid-template-columns:1fr 1fr}
+  footer{padding:24px 20px}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#" class="logo">
+    <div class="logo-icon"><i class="fa-solid fa-tooth"></i></div>
+    <span class="logo-name">Zen<span class="logo-accent">doc</span></span>
+  </a>
+  <div class="nav-links">
+    <a href="#features">Funcionalidades</a>
+    <a href="#planos">Planos</a>
+    <a href="#faq">FAQ</a>
+    <a href="/acesso/entrar-zendoc-zd8c1t" class="nav-cta">Entrar</a>
+  </div>
+</nav>
+
+<section class="hero-wrap">
+  <div class="hero-grain"></div>
+  <div class="hero-glow"></div>
+  <h1 class="reveal reveal-delay-1">
+    Sua clínica <span class="accent">cresce sozinha</span><br>enquanto você atende
+  </h1>
+  <p class="hero-sub reveal reveal-delay-2">
+    IA no WhatsApp que agenda, confirma e reativa pacientes. Prontuário digital, financeiro e agenda tudo integrado — sem planilha, sem papelada, sem complicação.
+  </p>
+  <div class="hero-actions reveal reveal-delay-3">
+    <a href="/acesso/iniciar-teste-zd7m2q" class="btn btn-primary"><i class="fa-solid fa-arrow-right"></i> Começar agora — 7 dias grátis</a>
+    <a href="/como-funciona" class="btn btn-ghost">Ver como funciona</a>
+  </div>
+
+  <div class="hero-mockup reveal">
+    <div class="mock-browser-bar">
+      <div class="mock-dots">
+        <div class="mock-dot mock-dot-r"></div>
+        <div class="mock-dot mock-dot-y"></div>
+        <div class="mock-dot mock-dot-g"></div>
+      </div>
+      <div class="mock-url">app.zendoc.com.br/dashboard</div>
+    </div>
+    <div class="md-shell">
+      <div class="md-topbar">
+        <div class="md-brand">
+          <div class="md-brand-icon"><i class="fa-solid fa-tooth"></i></div>
+          <span class="md-brand-name">Zen<span class="md-brand-accent">doc</span></span>
+        </div>
+        <div class="md-clinic-pill"><div class="md-clinic-dot"></div>Clínica OralVita &nbsp;·&nbsp; IA Online</div>
+        <div class="md-topbar-r">
+          <div class="md-notif"><i class="fa-solid fa-bell"></i><div class="md-notif-badge"></div></div>
+          <div class="md-av">DR</div>
+        </div>
+      </div>
+      <div class="md-body">
+        <div class="md-hi">Bom dia, <span>Dr. Rafael</span> 👋 — hoje você tem <strong>12 consultas</strong></div>
+        <div class="md-mods">
+          <span class="md-mod on"><i class="fa-solid fa-calendar-check"></i>Agenda</span>
+          <span class="md-mod"><i class="fa-solid fa-users"></i>Pacientes</span>
+          <span class="md-mod"><i class="fa-solid fa-file-invoice-dollar"></i>Financeiro</span>
+          <span class="md-mod ai"><i class="fa-solid fa-robot"></i>IA</span>
+          <span class="md-mod wa"><i class="fa-brands fa-whatsapp"></i>WhatsApp</span>
+        </div>
+        <div class="md-grid">
+          <div class="md-card"><div class="md-clabel">Agenda hoje</div><div class="md-cval c-blue">12</div><div class="md-csub"><span class="up"><i class="fa-solid fa-arrow-up"></i> +3</span> vs ontem</div></div>
+          <div class="md-card"><div class="md-clabel">Financeiro mês</div><div class="md-cval c-green">R$ 14.820</div><div class="md-csub"><span class="up"><i class="fa-solid fa-arrow-up"></i> 18%</span> vs mês anterior</div></div>
+          <div class="md-card"><div class="md-clabel">Pacientes ativos</div><div class="md-cval">241</div><div class="md-csub"><span class="up">+7</span> esta semana</div></div>
+          <div class="md-card"><div class="md-clabel">Reativar pacientes</div><div class="md-cval c-amber">23</div><div class="md-csub">inativos há +6 meses</div></div>
+        </div>
+        <div class="md-cols">
+          <div class="md-panel">
+            <div class="md-panel-hd"><span class="md-panel-title">Agenda de hoje</span><span class="md-panel-link">ver todos →</span></div>
+            <div class="md-appt"><span class="md-time">08:00</span><div class="md-adot" style="background:#1246F0"></div><div class="md-appt-info"><div class="md-appt-name">Ana Ferreira</div><div class="md-appt-proc">Implante osseointegrado</div></div><span class="md-badge b-ok">Confirmado</span></div>
+            <div class="md-appt"><span class="md-time">09:30</span><div class="md-adot" style="background:#f59e0b"></div><div class="md-appt-info"><div class="md-appt-name">Carlos Melo</div><div class="md-appt-proc">Avaliação inicial</div></div><span class="md-badge b-nd">Pendente</span></div>
+            <div class="md-appt"><span class="md-time">11:00</span><div class="md-adot" style="background:#22c55e"></div><div class="md-appt-info"><div class="md-appt-name">Beatriz Santos</div><div class="md-appt-proc">Manutenção ortodontia</div></div><span class="md-badge b-ok">Confirmado</span></div>
+            <div class="md-appt"><span class="md-time">14:30</span><div class="md-adot" style="background:#8b5cf6"></div><div class="md-appt-info"><div class="md-appt-name">Pedro Lima</div><div class="md-appt-proc">Tratamento de canal</div></div><span class="md-badge b-done">Realizado</span></div>
+          </div>
+          <div>
+            <div class="md-panel" style="margin-bottom:8px">
+              <div class="md-panel-hd"><span class="md-panel-title"><i class="fa-solid fa-robot" style="color:#1246F0;font-size:10px;margin-right:4px"></i>IA — hoje</span></div>
+              <div style="padding:8px 12px">
+                <div class="md-ia-row"><span class="md-ia-lbl">Mensagens respondidas</span><span class="md-ia-val">47</span></div>
+                <div class="md-pbar"><div class="md-pfill" style="width:78%;background:#1246F0"></div></div>
+                <div class="md-ia-row"><span class="md-ia-lbl">Agendamentos via IA</span><span class="md-ia-val">8</span></div>
+                <div class="md-pbar"><div class="md-pfill" style="width:55%;background:#22c55e"></div></div>
+                <div class="md-ia-row"><span class="md-ia-lbl">Taxa de resposta</span><span class="md-ia-val">100%</span></div>
+                <div class="md-pbar"><div class="md-pfill" style="width:100%;background:#f59e0b"></div></div>
+              </div>
+            </div>
+            <div class="md-panel">
+              <div class="md-chart">
+                <div class="md-chart-label">Produção — 7 dias</div>
+                <div class="md-bars">
+                  <div class="md-bar" style="height:45%;background:#dbeafe"></div>
+                  <div class="md-bar" style="height:62%;background:#dbeafe"></div>
+                  <div class="md-bar" style="height:38%;background:#dbeafe"></div>
+                  <div class="md-bar" style="height:80%;background:#dbeafe"></div>
+                  <div class="md-bar" style="height:55%;background:#dbeafe"></div>
+                  <div class="md-bar" style="height:72%;background:#dbeafe"></div>
+                  <div class="md-bar" style="height:92%;background:#1246F0"></div>
+                </div>
+                <div class="md-bar-days">
+                  <span class="md-bar-day">Seg</span><span class="md-bar-day">Ter</span><span class="md-bar-day">Qua</span>
+                  <span class="md-bar-day">Qui</span><span class="md-bar-day">Sex</span><span class="md-bar-day">Sáb</span>
+                  <span class="md-bar-day" style="color:#1246F0;font-weight:700">Hoje</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-stats reveal">
+    <div class="hs"><span class="hs-num">+2.400</span><span class="hs-lbl">clínicas ativas</span></div>
+    <div class="hs-sep"></div>
+    <div class="hs"><span class="hs-num">98%</span><span class="hs-lbl">satisfação</span></div>
+    <div class="hs-sep"></div>
+    <div class="hs"><span class="hs-num">24/7</span><span class="hs-lbl">IA sem pausas</span></div>
+    <div class="hs-sep"></div>
+    <div class="hs"><span class="hs-num">3 min</span><span class="hs-lbl">para começar</span></div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item"><i class="fa-solid fa-robot"></i>IA no WhatsApp</span><span class="ticker-sep"></span>
+    <span class="ticker-item"><i class="fa-solid fa-calendar-check"></i>Agendamento online</span><span class="ticker-sep"></span>
+    <span class="ticker-item"><i class="fa-solid fa-tooth"></i>Odontograma digital</span><span class="ticker-sep"></span>
+    <span class="ticker-item"><i class="fa-solid fa-file-invoice-dollar"></i>Controle financeiro</span><span class="ticker-sep"></span>
+    <span class="ticker-item"><i class="fa-solid fa-bullhorn"></i>Campanhas automáticas</span><span class="ticker-sep"></span>
+    <span class="ticker-item"><i class="fa-solid fa-chart-line"></i>Dashboard estratégico</span><span class="ticker-sep"></span>
+    <span class="ticker-item"><i class="fa-solid fa-users"></i>Multi-usuários</span><span class="ticker-sep"></span>
+    <span class="ticker-item"><i class="fa-solid fa-shield-halved"></i>LGPD compliant</span><span class="ticker-sep"></span>
+    <span class="ticker-item"><i class="fa-solid fa-robot"></i>IA no WhatsApp</span><span class="ticker-sep"></span>
+    <span class="ticker-item"><i class="fa-solid fa-calendar-check"></i>Agendamento online</span><span class="ticker-sep"></span>
+    <span class="ticker-item"><i class="fa-solid fa-tooth"></i>Odontograma digital</span><span class="ticker-sep"></span>
+    <span class="ticker-item"><i class="fa-solid fa-file-invoice-dollar"></i>Controle financeiro</span><span class="ticker-sep"></span>
+    <span class="ticker-item"><i class="fa-solid fa-bullhorn"></i>Campanhas automáticas</span><span class="ticker-sep"></span>
+    <span class="ticker-item"><i class="fa-solid fa-chart-line"></i>Dashboard estratégico</span><span class="ticker-sep"></span>
+    <span class="ticker-item"><i class="fa-solid fa-users"></i>Multi-usuários</span><span class="ticker-sep"></span>
+    <span class="ticker-item"><i class="fa-solid fa-shield-halved"></i>LGPD compliant</span><span class="ticker-sep"></span>
+  </div>
+</div>
+
+<div id="features" class="feat-section">
+
+  <div class="feat-row reveal">
+    <div class="feat-copy">
+      <span class="s-eyebrow"><i class="fa-solid fa-circle" style="font-size:7px"></i> WhatsApp com IA</span>
+      <h2>Responde, agenda e confirma — você nem abre o celular</h2>
+      <p>A IA entende o paciente, verifica horários disponíveis em tempo real e agenda direto no sistema. Tudo no WhatsApp que a clínica já usa.</p>
+      <ul class="feat-list">
+        <li><div class="ico"><i class="fa-solid fa-check"></i></div>Agenda consultas, retornos e avaliações sem intervenção humana</li>
+        <li><div class="ico"><i class="fa-solid fa-check"></i></div>Envia lembretes automáticos 24h e 2h antes da consulta</li>
+        <li><div class="ico"><i class="fa-solid fa-check"></i></div>Reativa pacientes inativos com mensagens personalizadas</li>
+        <li><div class="ico"><i class="fa-solid fa-check"></i></div>Transfere para humano quando necessário, com contexto completo</li>
+      </ul>
+    </div>
+    <div class="feat-visual">
+      <div class="wa-shell">
+        <div class="wa-hd">
+          <div class="wa-av">Z</div>
+          <div>
+            <div class="wa-info-name">Clínica OralVita</div>
+            <div class="wa-info-status"><i class="fa-solid fa-circle"></i> IA ativa · resposta imediata</div>
+          </div>
+          <div class="wa-icons"><i class="fa-solid fa-video"></i><i class="fa-solid fa-phone"></i><i class="fa-solid fa-ellipsis-vertical"></i></div>
+        </div>
+        <div class="wa-body">
+          <div class="wa-msg wa-msg-in"><div class="wa-bubble wa-bubble-in">Oi! Gostaria de marcar uma limpeza pra essa semana, tem horário<div class="wa-time">09:12</div></div></div>
+          <div class="wa-msg wa-msg-out">
+            <div class="wa-ai-label"><i class="fa-solid fa-robot" style="font-size:8px"></i> Respondido pela IA</div>
+            <div class="wa-bubble wa-bubble-ai">Olá! 😊 Que ótimo, temos horários disponíveis! Esta semana tenho:<br><br>📅 <strong>Quinta, 14/08 — 10h ou 15h</strong><br>📅 <strong>Sexta, 15/08 — 09h ou 16h30</strong><br><br>Qual prefere<div class="wa-time">09:12 <i class="fa-solid fa-check-double"></i></div></div>
+          </div>
+          <div class="wa-msg wa-msg-in"><div class="wa-bubble wa-bubble-in">Quinta às 10h perfeito!<div class="wa-time">09:14</div></div></div>
+          <div class="wa-msg wa-msg-out">
+            <div class="wa-ai-label"><i class="fa-solid fa-robot" style="font-size:8px"></i> Respondido pela IA</div>
+            <div class="wa-bubble wa-bubble-ai">✅ <strong>Agendado!</strong> Mariana, sua consulta está confirmada:<br><br>📍 Clínica OralVita<br>📅 Quinta-feira, 14/08 às 10h<br>🦷 Limpeza dental<br><br>Vou te enviar um lembrete amanhã. Até lá! 😊<div class="wa-time">09:15 <i class="fa-solid fa-check-double"></i></div></div>
+          </div>
+          <div class="wa-msg wa-msg-out" style="margin-top:4px"><div class="wa-typing"><span></span><span></span><span></span></div></div>
+        </div>
+        <div class="wa-input">
+          <i class="fa-solid fa-face-smile" style="color:#8696a0;font-size:16px"></i>
+          <div class="wa-input-box">Digite uma mensagem</div>
+          <div class="wa-send-btn"><i class="fa-solid fa-microphone"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="feat-row rev reveal" style="border-top:1px solid var(--line)">
+    <div class="feat-copy">
+      <span class="s-eyebrow"><i class="fa-solid fa-circle" style="font-size:7px"></i> Painel de controle</span>
+      <h2>A clínica inteira em um único lugar</h2>
+      <p>Ao abrir o Zen<span class="logo-accent">doc</span>, você vê imediatamente o que importa: agenda do dia, desempenho da IA, faturamento do mês e pacientes que estão sumindo. Sem clicar em vinte menus.</p>
+      <ul class="feat-list">
+        <li><div class="ico"><i class="fa-solid fa-check"></i></div>Consultas do dia com status em tempo real</li>
+        <li><div class="ico"><i class="fa-solid fa-check"></i></div>Gráfico de produção dos últimos 7 dias</li>
+        <li><div class="ico"><i class="fa-solid fa-check"></i></div>Performance da IA: msgs respondidas e conversões</li>
+        <li><div class="ico"><i class="fa-solid fa-check"></i></div>Alerta de pacientes que não retornam há 6+ meses</li>
+      </ul>
+    </div>
+    <div class="feat-visual">
+      <div class="md-shell">
+        <div class="md-topbar">
+          <div class="md-brand"><div class="md-brand-icon"><i class="fa-solid fa-tooth"></i></div><span class="md-brand-name">Zen<span class="md-brand-accent">doc</span></span></div>
+          <div class="md-clinic-pill"><div class="md-clinic-dot"></div>Clínica OralVita</div>
+          <div class="md-topbar-r"><div class="md-notif"><i class="fa-solid fa-bell"></i><div class="md-notif-badge"></div></div><div class="md-av">DR</div></div>
+        </div>
+        <div class="md-body">
+          <div class="md-hi">Bom dia, <span>Dr. Rafael</span> 👋</div>
+        <div class="md-mods">
+          <span class="md-mod on"><i class="fa-solid fa-calendar-check"></i>Agenda</span>
+          <span class="md-mod"><i class="fa-solid fa-users"></i>Pacientes</span>
+          <span class="md-mod"><i class="fa-solid fa-file-invoice-dollar"></i>Financeiro</span>
+          <span class="md-mod ai"><i class="fa-solid fa-robot"></i>IA</span>
+          <span class="md-mod wa"><i class="fa-brands fa-whatsapp"></i>WhatsApp</span>
+        </div>
+          <div class="md-grid">
+            <div class="md-card"><div class="md-clabel">Agenda hoje</div><div class="md-cval c-blue">12</div><div class="md-csub"><span class="up">↑ +3</span> vs ontem</div></div>
+            <div class="md-card"><div class="md-clabel">Financeiro</div><div class="md-cval c-green">R$14.820</div><div class="md-csub"><span class="up">↑ 18%</span></div></div>
+            <div class="md-card"><div class="md-clabel">Pacientes</div><div class="md-cval">241</div><div class="md-csub"><span class="up">+7</span> esta semana</div></div>
+            <div class="md-card"><div class="md-clabel">Reativar pacientes</div><div class="md-cval c-amber">23</div><div class="md-csub">há 6+ meses</div></div>
+          </div>
+          <div class="md-cols">
+            <div class="md-panel">
+              <div class="md-panel-hd"><span class="md-panel-title">Próximas consultas</span><span class="md-panel-link">ver agenda →</span></div>
+              <div class="md-appt"><span class="md-time">08:00</span><div class="md-adot" style="background:#1246F0"></div><div class="md-appt-info"><div class="md-appt-name">Ana Ferreira</div><div class="md-appt-proc">Implante</div></div><span class="md-badge b-ok">Confirmado</span></div>
+              <div class="md-appt"><span class="md-time">09:30</span><div class="md-adot" style="background:#f59e0b"></div><div class="md-appt-info"><div class="md-appt-name">Carlos Melo</div><div class="md-appt-proc">Avaliação</div></div><span class="md-badge b-nd">Pendente</span></div>
+              <div class="md-appt"><span class="md-time">11:00</span><div class="md-adot" style="background:#22c55e"></div><div class="md-appt-info"><div class="md-appt-name">Beatriz Santos</div><div class="md-appt-proc">Ortodontia</div></div><span class="md-badge b-ok">Confirmado</span></div>
+            </div>
+            <div class="md-panel">
+              <div class="md-chart">
+                <div class="md-chart-label">Produção — 7 dias</div>
+                <div class="md-bars">
+                  <div class="md-bar" style="height:42%;background:#dbeafe"></div>
+                  <div class="md-bar" style="height:60%;background:#dbeafe"></div>
+                  <div class="md-bar" style="height:35%;background:#dbeafe"></div>
+                  <div class="md-bar" style="height:82%;background:#dbeafe"></div>
+                  <div class="md-bar" style="height:57%;background:#dbeafe"></div>
+                  <div class="md-bar" style="height:70%;background:#dbeafe"></div>
+                  <div class="md-bar" style="height:95%;background:#1246F0"></div>
+                </div>
+                <div class="md-bar-days"><span class="md-bar-day">Seg</span><span class="md-bar-day">Ter</span><span class="md-bar-day">Qua</span><span class="md-bar-day">Qui</span><span class="md-bar-day">Sex</span><span class="md-bar-day">Sáb</span><span class="md-bar-day" style="color:#1246F0;font-weight:700">Hj</span></div>
+              </div>
+              <div style="padding:8px 12px;border-top:1px solid #f1f5f9">
+                <div class="md-ia-row"><span class="md-ia-lbl">IA — respostas hoje</span><span class="md-ia-val">47</span></div>
+                <div class="md-pbar"><div class="md-pfill" style="width:78%;background:#1246F0"></div></div>
+                <div class="md-ia-row"><span class="md-ia-lbl">Agend. via IA</span><span class="md-ia-val">8</span></div>
+                <div class="md-pbar"><div class="md-pfill" style="width:55%;background:#22c55e"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="feat-row reveal" style="border-top:1px solid var(--line)">
+    <div class="feat-copy">
+      <span class="s-eyebrow"><i class="fa-solid fa-circle" style="font-size:7px"></i> Prontuário digital</span>
+      <h2>Odontograma interativo — sem papel, sem caderno</h2>
+      <p>Cada paciente tem prontuário completo: odontograma clicável, histórico de evoluções com data e dentista, planos de tratamento e anexos. Tudo acessível em qualquer dispositivo.</p>
+      <ul class="feat-list">
+        <li><div class="ico"><i class="fa-solid fa-check"></i></div>Marque procedimentos por dente com um clique</li>
+        <li><div class="ico"><i class="fa-solid fa-check"></i></div>Histórico completo de evoluções com assinatura do dentista</li>
+        <li><div class="ico"><i class="fa-solid fa-check"></i></div>Plano de tratamento com status e valor de cada etapa</li>
+        <li><div class="ico"><i class="fa-solid fa-check"></i></div>Acesso seguro no celular, tablet ou computador</li>
+      </ul>
+    </div>
+    <div class="feat-visual">
+      <div class="od-shell">
+        <div class="od-hd">
+          <div><div class="od-patient">Mariana Costa — 28 anos</div><div class="od-sub">Última visita: 10/07/2026 · Plano ativo</div></div>
+          <div class="od-status">Em tratamento</div>
+        </div>
+        <div class="od-tabs">
+          <div class="od-tab on">Odontograma</div><div class="od-tab">Tratamentos</div><div class="od-tab">Anamnese</div><div class="od-tab">Arquivos</div>
+        </div>
+        <div class="od-body">
+          <div class="od-row-label">Superior</div>
+          <div class="od-row">
+            <div class="od-tooth"><div style="font-size:6px;opacity:.6">18</div></div>
+            <div class="od-tooth crown"><div style="font-size:6px">17</div></div>
+            <div class="od-tooth"><div style="font-size:6px;opacity:.6">16</div></div>
+            <div class="od-tooth ok"><div style="font-size:6px">15</div></div>
+            <div class="od-tooth ok"><div style="font-size:6px">14</div></div>
+            <div class="od-tooth"><div style="font-size:6px;opacity:.6">13</div></div>
+            <div class="od-tooth"><div style="font-size:6px;opacity:.6">12</div></div>
+            <div class="od-tooth"><div style="font-size:6px;opacity:.6">11</div></div>
+            <div class="od-tooth"><div style="font-size:6px;opacity:.6">21</div></div>
+            <div class="od-tooth"><div style="font-size:6px;opacity:.6">22</div></div>
+            <div class="od-tooth ext"><div style="font-size:6px">23</div></div>
+            <div class="od-tooth"><div style="font-size:6px;opacity:.6">24</div></div>
+            <div class="od-tooth carie"><div style="font-size:6px">25</div></div>
+            <div class="od-tooth ok"><div style="font-size:6px">26</div></div>
+            <div class="od-tooth"><div style="font-size:6px;opacity:.6">27</div></div>
+            <div class="od-tooth"><div style="font-size:6px;opacity:.6">28</div></div>
+          </div>
+          <hr class="od-divider">
+          <div class="od-row">
+            <div class="od-tooth"><div style="font-size:6px;opacity:.6">48</div></div>
+            <div class="od-tooth"><div style="font-size:6px;opacity:.6">47</div></div>
+            <div class="od-tooth ok"><div style="font-size:6px">46</div></div>
+            <div class="od-tooth"><div style="font-size:6px;opacity:.6">45</div></div>
+            <div class="od-tooth"><div style="font-size:6px;opacity:.6">44</div></div>
+            <div class="od-tooth"><div style="font-size:6px;opacity:.6">43</div></div>
+            <div class="od-tooth"><div style="font-size:6px;opacity:.6">42</div></div>
+            <div class="od-tooth"><div style="font-size:6px;opacity:.6">41</div></div>
+            <div class="od-tooth"><div style="font-size:6px;opacity:.6">31</div></div>
+            <div class="od-tooth"><div style="font-size:6px;opacity:.6">32</div></div>
+            <div class="od-tooth"><div style="font-size:6px;opacity:.6">33</div></div>
+            <div class="od-tooth crown"><div style="font-size:6px">34</div></div>
+            <div class="od-tooth"><div style="font-size:6px;opacity:.6">35</div></div>
+            <div class="od-tooth"><div style="font-size:6px;opacity:.6">36</div></div>
+            <div class="od-tooth"><div style="font-size:6px;opacity:.6">37</div></div>
+            <div class="od-tooth"><div style="font-size:6px;opacity:.6">38</div></div>
+          </div>
+          <div class="od-row-label" style="margin-top:4px">Inferior</div>
+          <div class="od-legend">
+            <div class="od-leg"><div class="od-leg-sq" style="background:#eff2ff;border-color:#1246F0"></div>Restauração</div>
+            <div class="od-leg"><div class="od-leg-sq" style="background:#fef2f2;border-color:#ef4444"></div>Extração</div>
+            <div class="od-leg"><div class="od-leg-sq" style="background:#f5f3ff;border-color:#8b5cf6"></div>Coroa</div>
+            <div class="od-leg"><div class="od-leg-sq" style="background:#fffbeb;border-color:#f59e0b"></div>Cárie</div>
+          </div>
+          <div class="od-evos">
+            <div class="od-evo-title">Últimas evoluções</div>
+            <div class="od-evo"><div class="od-evo-date">10/07/25</div><div><div class="od-evo-text">Restauração dentes 14 e 15 com resina composta. Sem intercorrências.</div><div class="od-evo-dr">Dr. Rafael Souza</div></div></div>
+            <div class="od-evo"><div class="od-evo-date">12/05/25</div><div><div class="od-evo-text">Extração dente 23 indicada. Encaminhada para avaliação de implante.</div><div class="od-evo-dr">Dr. Rafael Souza</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="feat-row rev reveal" style="border-top:1px solid var(--line)">
+    <div class="feat-copy">
+      <span class="s-eyebrow"><i class="fa-solid fa-circle" style="font-size:7px"></i> Financeiro integrado</span>
+      <h2>Cada centavo da clínica sob controle</h2>
+      <p>Monte planos de tratamento, divida em parcelas e o sistema controla todo o fluxo. Emite recibo em PDF, avisa inadimplência e mostra o caixa em tempo real.</p>
+      <ul class="feat-list">
+        <li><div class="ico"><i class="fa-solid fa-check"></i></div>Contas a receber com controle de vencimento e baixa</li>
+        <li><div class="ico"><i class="fa-solid fa-check"></i></div>Parcelamento automático vinculado ao tratamento</li>
+        <li><div class="ico"><i class="fa-solid fa-check"></i></div>Recibo PDF gerado ao registrar o pagamento</li>
+        <li><div class="ico"><i class="fa-solid fa-check"></i></div>Relatório de inadimplência e fluxo de caixa</li>
+      </ul>
+    </div>
+    <div class="feat-visual">
+      <div class="fin-shell">
+        <div class="fin-hd">
+          <div class="fin-title">Financeiro — Agosto 2026</div>
+          <div class="fin-filters"><span class="fin-f off">Hoje</span><span class="fin-f on">Mês</span><span class="fin-f off">Ano</span></div>
+        </div>
+        <div class="fin-cards">
+          <div class="fin-card"><div class="fin-card-label">Receitas</div><div class="fin-card-val" style="color:#16a34a">R$ 12.480</div></div>
+          <div class="fin-card"><div class="fin-card-label">A receber</div><div class="fin-card-val" style="color:#1246F0">R$ 4.200</div></div>
+          <div class="fin-card"><div class="fin-card-label">Inadimplente</div><div class="fin-card-val" style="color:#d97706">R$ 820</div></div>
+        </div>
+        <div class="fin-table">
+          <div class="fin-thead"><span>Paciente</span><span>Vencimento</span><span>Valor</span><span>Status</span></div>
+          <div class="fin-tr"><div><div class="fin-tr-name">Ana Ferreira</div><div class="fin-tr-desc">Implante — 3/6x</div></div><div class="fin-tr-date">10/08/25</div><div class="fin-tr-val">R$ 650</div><div><span class="fin-badge fb-ok">Pago</span></div></div>
+          <div class="fin-tr"><div><div class="fin-tr-name">Carlos Melo</div><div class="fin-tr-desc">Ortodontia — 1/12x</div></div><div class="fin-tr-date">15/08/25</div><div class="fin-tr-val">R$ 380</div><div><span class="fin-badge fb-pend">Pendente</span></div></div>
+          <div class="fin-tr"><div><div class="fin-tr-name">Beatriz Santos</div><div class="fin-tr-desc">Canal — 2/2x</div></div><div class="fin-tr-date">05/08/25</div><div class="fin-tr-val">R$ 420</div><div><span class="fin-badge fb-late">Vencido</span></div></div>
+          <div class="fin-tr"><div><div class="fin-tr-name">Pedro Lima</div><div class="fin-tr-desc">Limpeza — à vista</div></div><div class="fin-tr-date">08/08/25</div><div class="fin-tr-val">R$ 180</div><div><span class="fin-badge fb-ok">Pago</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="proof-strip reveal">
+  <div class="proof-strip-inner">
+    <div class="ps-item"><div class="ps-num">50<span>%</span></div><div class="ps-lbl">redução média em faltas após ativar os lembretes automáticos da IA</div></div>
+    <div class="ps-item"><div class="ps-num">3×</div><div class="ps-lbl">mais agendamentos nas primeiras 2 semanas de uso do WhatsApp com IA</div></div>
+    <div class="ps-item"><div class="ps-num">R$ 0</div><div class="ps-lbl">de custo com funcionário para responder WhatsApp fora do horário</div></div>
+  </div>
+</div>
+
+<section class="value-section">
+  <div class="section">
+    <div class="tc reveal">
+      <span class="s-eyebrow">O que muda na prática</span>
+      <h2>Menos apagando incêndio.<br>Mais agenda cheia e rotina sob controle.</h2>
+      <p class="s-sub">Em vez de listar recursos soltos, o Zendoc mostra resultado no dia a dia da clínica, do chefe à secretaria.</p>
+    </div>
+
+    <div class="before-after reveal">
+      <div class="before-after-card bad">
+        <span class="tag"><i class="fa-solid fa-triangle-exclamation"></i>Antes</span>
+        <h3>Rotina travada, equipe sobrecarregada</h3>
+        <ul>
+          <li><i class="fa-solid fa-xmark" style="color:#c45c00"></i><span>WhatsApp sem resposta fora do horário e pacientes esfriando.</span></li>
+          <li><i class="fa-solid fa-xmark" style="color:#c45c00"></i><span>Confirmações manuais, faltas frequentes e agenda instável.</span></li>
+          <li><i class="fa-solid fa-xmark" style="color:#c45c00"></i><span>Financeiro espalhado em planilha, caderno e conversas.</span></li>
+          <li><i class="fa-solid fa-xmark" style="color:#c45c00"></i><span>Chefe sem visão rápida do que precisa de atenção agora.</span></li>
+        </ul>
+      </div>
+      <div class="before-after-card good">
+        <span class="tag"><i class="fa-solid fa-circle-check"></i>Depois</span>
+        <h3>Clínica organizada, resposta rápida e escala</h3>
+        <ul>
+          <li><i class="fa-solid fa-check" style="color:#0c6e3d"></i><span>IA responde, agenda, confirma e reativa pacientes automaticamente.</span></li>
+          <li><i class="fa-solid fa-check" style="color:#0c6e3d"></i><span>Chefe acompanha operação, financeiro e oportunidades em poucos cliques.</span></li>
+          <li><i class="fa-solid fa-check" style="color:#0c6e3d"></i><span>Dentista e secretaria enxergam só o que acelera o atendimento deles.</span></li>
+          <li><i class="fa-solid fa-check" style="color:#0c6e3d"></i><span>Pacientes recebem resposta rápida sem perceber uma operação travada por trás.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="profile-proof-grid reveal">
+      <article class="profile-proof-card">
+        <span class="tag"><i class="fa-solid fa-crown"></i>Chefe</span>
+        <h3>Controle total sem abrir dez telas</h3>
+        <p>Visão rápida de caixa, produção, pacientes frios, checklist da clínica e alertas do WhatsApp em um painel limpo e direto.</p>
+      </article>
+      <article class="profile-proof-card">
+        <span class="tag"><i class="fa-solid fa-tooth"></i>Dentista</span>
+        <h3>Foco no atendimento e no tratamento</h3>
+        <p>Agenda do dia, pacientes em tratamento e retornos pendentes organizados para o profissional atender melhor com menos distração.</p>
+      </article>
+      <article class="profile-proof-card">
+        <span class="tag"><i class="fa-solid fa-headset"></i>Secretária</span>
+        <h3>Recepção mais rápida e sem gargalo</h3>
+        <p>Confirmações pendentes, pacientes sem retorno e chat ao vivo prontos para agir na hora certa sem depender do improviso.</p>
+      </article>
+    </div>
+
+    <div class="roi-shell reveal">
+      <div class="roi-copy">
+        <span class="s-eyebrow">Calculadora simples</span>
+        <h2>Quanto tempo e agenda você recupera por mês</h2>
+        <p>Uma estimativa rápida para mostrar valor na prática. Ajuste os números da sua realidade e veja o impacto operacional.</p>
+        <div class="roi-controls">
+          <div class="roi-row">
+            <label for="roi-patients"><span>Mensagens por dia</span><strong id="roi-patients-value">45</strong></label>
+            <input id="roi-patients" type="range" min="10" max="150" value="45">
+          </div>
+          <div class="roi-row">
+            <label for="roi-missed"><span>Faltas por mês</span><strong id="roi-missed-value">18</strong></label>
+            <input id="roi-missed" type="range" min="2" max="60" value="18">
+          </div>
+        </div>
+      </div>
+      <div class="roi-result">
+        <div class="roi-number" id="roi-hours">27h</div>
+        <p style="margin-top:10px;font-size:14px;color:var(--ink2)">estimadas de trabalho manual economizadas por mês</p>
+        <ul class="roi-list">
+          <li><i class="fa-solid fa-check"></i><span><strong id="roi-recovered">7</strong> consultas têm maior chance de ser recuperadas com confirmação e reativação automática.</span></li>
+          <li><i class="fa-solid fa-check"></i><span>Equipe ganha tempo para recepção, relacionamento e fechamento de tratamento.</span></li>
+          <li><i class="fa-solid fa-check"></i><span>O chefe decide mais rápido porque a clínica deixa de operar no escuro.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="objection-grid reveal">
+      <article class="objection-card">
+        <span class="tag"><i class="fa-solid fa-rocket"></i>Implantação</span>
+        <h3>Entrada rápida e sem projeto longo</h3>
+        <p>O sistema foi pensado para clínica real. Você começa com o essencial, liga o WhatsApp e evolui por etapas sem travar a operação.</p>
+      </article>
+      <article class="objection-card">
+        <span class="tag"><i class="fa-solid fa-shield-heart"></i>Suporte</span>
+        <h3>Equipe guiada para usar no dia a dia</h3>
+        <p>Chefe, dentista e secretária encontram atalhos e configurações por perfil. O objetivo é reduzir dúvida, não criar treinamento eterno.</p>
+      </article>
+      <article class="objection-card">
+        <span class="tag"><i class="fa-brands fa-whatsapp"></i>Migração</span>
+        <h3>WhatsApp, agenda e pacientes no mesmo fluxo</h3>
+        <p>Você para de alternar entre aplicativos e planilhas. O paciente recebe uma experiência mais rápida e a clínica passa a responder com padrão.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="planos" class="pricing-section">
+  <div class="section">
+    <div class="tc reveal">
+      <span class="s-eyebrow">Planos e preços</span>
+      <h2>Simples. Sem surpresa.</h2>
+      <p class="s-sub">Cancele quando quiser. Sem fidelidade, sem taxa de setup, sem multa.</p>
+    </div>
+    <div class="plans-grid reveal">
+      <!-- ESSENCIAL -->
+      <div class="plan">
+        <div class="plan-tier">Essencial</div>
+        <div class="plan-price-row"><span class="plan-r">R$</span><span class="plan-p">129</span><span class="plan-mo">/mês</span></div>
+        <p class="plan-desc">Para sair do improviso e organizar a operação da clínica desde o primeiro dia.</p>
+        <div class="plan-limit"><i class="fa-solid fa-calendar-check"></i> 350 atendimentos/mês • 1.200 conversas IA/mês</div>
+        <ul class="plan-feats">
+          <li><span class="ic ic-yes"><i class="fa-solid fa-check"></i></span>IA no WhatsApp para agendar e confirmar</li>
+          <li><span class="ic ic-yes"><i class="fa-solid fa-check"></i></span>Agenda integrada e lembretes</li>
+          <li><span class="ic ic-yes"><i class="fa-solid fa-check"></i></span>Prontuário e odontograma</li>
+          <li><span class="ic ic-yes"><i class="fa-solid fa-check"></i></span>Financeiro essencial</li>
+          <li><span class="ic ic-yes"><i class="fa-solid fa-check"></i></span>Avaliações e atendimento humano</li>
+          <li class="off"><span class="ic ic-no"><i class="fa-solid fa-xmark"></i></span>Campanhas automáticas</li>
+          <li class="off"><span class="ic ic-no"><i class="fa-solid fa-xmark"></i></span>Relatórios avançados</li>
+        </ul>
+        <a href="/acesso/assinar-plano-zd4x8n?plano=starter" class="btn-plan bp-ghost">Começar com Essencial</a>
+      </div>
+      <!-- PROFISSIONAL -->
+      <div class="plan hl">
+        <div class="plan-tag">Mais escolhido</div>
+        <div class="plan-tier">Profissional</div>
+        <div class="plan-price-row"><span class="plan-r">R$</span><span class="plan-p">249</span><span class="plan-mo">/mês</span></div>
+        <p class="plan-desc">Para clínica que precisa de fluxo redondo, equipe trabalhando junto e mais previsibilidade.</p>
+        <div class="plan-limit"><i class="fa-solid fa-calendar-check"></i> 900 atendimentos/mês • 4.000 conversas IA/mês</div>
+        <ul class="plan-feats">
+          <li><span class="ic ic-yes"><i class="fa-solid fa-check"></i></span>Tudo do Essencial</li>
+          <li><span class="ic ic-yes"><i class="fa-solid fa-check"></i></span>Financeiro completo e estoque</li>
+          <li><span class="ic ic-yes"><i class="fa-solid fa-check"></i></span>Dashboard avançado</li>
+          <li><span class="ic ic-yes"><i class="fa-solid fa-check"></i></span>Multi-usuários e controle da equipe</li>
+          <li><span class="ic ic-yes"><i class="fa-solid fa-check"></i></span>Suporte prioritário</li>
+          <li class="off"><span class="ic ic-no"><i class="fa-solid fa-xmark"></i></span>Campanhas automáticas completas</li>
+        </ul>
+        <a href="/acesso/assinar-plano-zd4x8n?plano=basic" class="btn-plan bp-blue">Começar com Profissional</a>
+      </div>
+      <!-- PERFORMANCE -->
+      <div class="plan">
+        <div class="plan-tier">Performance</div>
+        <div class="plan-price-row"><span class="plan-r">R$</span><span class="plan-p">449</span><span class="plan-mo">/mês</span></div>
+        <p class="plan-desc">Para clínica com agenda forte, marketing ativo e necessidade real de automação.</p>
+        <div class="plan-limit"><i class="fa-solid fa-calendar-check"></i> 2.200 atendimentos/mês • 12.000 conversas IA/mês</div>
+        <ul class="plan-feats">
+          <li><span class="ic ic-yes"><i class="fa-solid fa-check"></i></span>Tudo do Profissional</li>
+          <li><span class="ic ic-yes"><i class="fa-solid fa-check"></i></span>Campanhas automáticas no WhatsApp</li>
+          <li><span class="ic ic-yes"><i class="fa-solid fa-check"></i></span>Funil de reativação de pacientes</li>
+          <li><span class="ic ic-yes"><i class="fa-solid fa-check"></i></span>Relatórios de crescimento</li>
+          <li><span class="ic ic-yes"><i class="fa-solid fa-check"></i></span>Onboarding assistido</li>
+        </ul>
+        <a href="/acesso/assinar-plano-zd4x8n?plano=pro" class="btn-plan bp-ghost">Começar com Performance</a>
+      </div>
+      <!-- ESCALA -->
+      <div class="plan">
+        <div class="plan-tier">Escala</div>
+        <div class="plan-price-row"><span class="plan-r">R$</span><span class="plan-p">899</span><span class="plan-mo">/mês</span></div>
+        <p class="plan-desc">Para operações maiores que não podem travar quando o volume sobe.</p>
+        <div class="plan-limit"><i class="fa-solid fa-calendar-check"></i> 6.000 atendimentos/mês • 35.000 conversas IA/mês</div>
+        <ul class="plan-feats">
+          <li><span class="ic ic-yes"><i class="fa-solid fa-check"></i></span>Tudo do Performance</li>
+          <li><span class="ic ic-yes"><i class="fa-solid fa-check"></i></span>Capacidade ampliada para equipe</li>
+          <li><span class="ic ic-yes"><i class="fa-solid fa-check"></i></span>Prioridade máxima de suporte</li>
+          <li><span class="ic ic-yes"><i class="fa-solid fa-check"></i></span>Onboarding dedicado</li>
+          <li><span class="ic ic-yes"><i class="fa-solid fa-check"></i></span>Estrutura pronta para expansão</li>
+        </ul>
+        <a href="/acesso/assinar-plano-zd4x8n?plano=enterprise" class="btn-plan bp-ghost">Começar com Escala</a>
+      </div>
+    </div>
+    <div class="reveal" style="text-align:center;margin:28px 0 10px">
+      <a href="/acesso/iniciar-teste-zd7m2q" style="font-weight:700;color:var(--blue);text-decoration:none">Experimentar grátis por 7 dias →</a>
+    </div>
+    <div class="guarantee-row reveal">
+      <span class="gr-item"><i class="fa-solid fa-shield-check" style="color:var(--green)"></i> 7 dias de garantia total</span>
+      <span class="gr-item"><i class="fa-solid fa-xmark" style="color:var(--ink3)"></i> Sem fidelidade</span>
+      <span class="gr-item"><i class="fa-brands fa-pix" style="color:var(--blue)"></i> PIX ou cartão</span>
+      <span class="gr-item"><i class="fa-solid fa-lock" style="color:var(--ink3)"></i> Pagamento seguro · AbacatePay</span>
+    </div>
+  </div>
+</section>
+
+<section class="testi-section">
+  <div class="section">
+    <div class="tc reveal">
+      <span class="s-eyebrow">Quem usa, recomenda</span>
+      <h2>Dentistas que transformaram<br>a gestão da clínica</h2>
+    </div>
+    <div class="testi-grid reveal">
+      <div class="testi">
+        <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <div class="testi-q">"</div>
+        <p class="testi-text">Reduziu as faltas em mais de 50%. A IA responde os pacientes na hora e a agenda se organiza sozinha. Não consigo imaginar trabalhar sem o Zen<span class="logo-accent">doc</span>.</p>
+        <div class="testi-author"><div class="testi-av">DM</div><div><div class="testi-name">Dra. Mariana Alves</div><div class="testi-role">Odontologista — São Paulo, SP</div></div></div>
+      </div>
+      <div class="testi">
+        <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <div class="testi-q">"</div>
+        <p class="testi-text">O financeiro integrado foi um divisor de águas. Antes controlava tudo em planilha. Hoje vejo o fluxo de caixa em tempo real e cobro as parcelas pelo sistema.</p>
+        <div class="testi-author"><div class="testi-av">RF</div><div><div class="testi-name">Dr. Ricardo Fonseca</div><div class="testi-role">Implantodontista — Belo Horizonte, MG</div></div></div>
+      </div>
+      <div class="testi">
+        <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <div class="testi-q">"</div>
+        <p class="testi-text">Abri minha clínica há 8 meses e usei o Zen<span class="logo-accent">doc</span> desde o dia 1. Custa menos que um funcionário de meio período e trabalha 24h. A IA já agendou mais de 80 consultas.</p>
+        <div class="testi-author"><div class="testi-av">CL</div><div><div class="testi-name">Dra. Camila Luz</div><div class="testi-role">Ortodontista — Curitiba, PR</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="section">
+    <div class="tc reveal">
+      <span class="s-eyebrow">Dúvidas</span>
+      <h2>Perguntas frequentes</h2>
+    </div>
+    <div class="faq-wrap reveal">
+      <details class="faq-item">
+        <summary class="faq-q">Como funciona a garantia de 7 dias <span class="faq-icon"><i class="fa-solid fa-plus"></i></span></summary>
+        <p class="faq-a">Após assinar, você tem 7 dias corridos para testar tudo sem risco. Se não ficar satisfeito por qualquer motivo, devolvemos 100% do valor pago — sem perguntas e sem burocracia.</p>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">Preciso instalar algum aplicativo <span class="faq-icon"><i class="fa-solid fa-plus"></i></span></summary>
+        <p class="faq-a">Não. O Zen<span class="logo-accent">doc</span> funciona 100% no navegador — computador, tablet ou celular. Sem instalação, sem atualização manual. Basta abrir e usar.</p>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">Posso pagar no PIX <span class="faq-icon"><i class="fa-solid fa-plus"></i></span></summary>
+        <p class="faq-a">Sim. Com PIX você recebe um e-mail com o QR code 3 dias antes do vencimento. Após o pagamento, o acesso é liberado automaticamente em minutos.</p>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">Como a IA funciona no WhatsApp <span class="faq-icon"><i class="fa-solid fa-plus"></i></span></summary>
+        <p class="faq-a">A IA é conectada ao número de WhatsApp da sua clínica. Ela responde pacientes em tempo real, consulta a agenda para ver horários livres e agenda diretamente no sistema. Quando o paciente faz uma pergunta fora do escopo, a IA avisa que vai transferir para um atendente humano.</p>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">Os dados dos meus pacientes ficam seguros <span class="faq-icon"><i class="fa-solid fa-plus"></i></span></summary>
+        <p class="faq-a">Sim. O Zen<span class="logo-accent">doc</span> é desenvolvido em conformidade com a LGPD. Os dados são isolados por clínica, com backups automáticos diários, controle de acesso por perfil e criptografia em trânsito e em repouso.</p>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">Posso mudar de plano depois <span class="faq-icon"><i class="fa-solid fa-plus"></i></span></summary>
+        <p class="faq-a">Sim. Upgrade e downgrade são feitos a qualquer momento no próprio painel, sem carência ou multa. O valor é ajustado proporcionalmente ao ciclo atual.</p>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q">O que acontece se eu não pagar no prazo
+          <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+        </summary>
+        <p class="faq-a">Após o vencimento você tem 3 dias para regularizar — nesse período ainda acessa a agenda e o painel de assinatura. Se não pagar em 3 dias, o acesso é bloqueado mas seus dados ficam guardados por 90 dias. Após 90 dias a conta é arquivada por mais 90 dias. Só depois de 180 dias sem pagamento os dados são excluídos.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-q">Posso recuperar minha conta depois de cancelar
+          <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+        </summary>
+        <p class="faq-a">Sim. Enquanto seus dados estiverem guardados (até 180 dias após o encerramento) você consegue reativar acessando a página de planos e assinando novamente com o mesmo e-mail. Todos os seus pacientes, agenda e histórico voltam intactos.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<div class="cta-section">
+  <div class="cta-bg-grid"></div>
+  <div class="cta-inner reveal">
+    <span class="s-eyebrow" style="color:rgba(255,255,255,.22)">Comece hoje</span>
+    <h2>Sua clínica merece<br>trabalhar por você</h2>
+    <p>Sem contrato. Sem taxa de setup. Em 3 minutos você já está com tudo funcionando.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a href="#planos" class="btn btn-white">Ver planos e preços</a>
+      <a href="https://api.whatsapp.com/send?phone=5511999999999&text=Oi%2C+quero+saber+mais+sobre+o+Zendoc" target="_blank" class="btn btn-dim">
+        <i class="fa-brands fa-whatsapp" style="color:#25D366"></i> Falar com a equipe
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <a href="#" class="logo" style="gap:8px">
+      <div class="logo-icon" style="width:28px;height:28px;font-size:12px"><i class="fa-solid fa-tooth"></i></div>
+      <span class="logo-name" style="font-size:15px">Zen<span class="logo-accent">doc</span></span>
+    </a>
+    <p>© 2026 Zen<span class="logo-accent">doc</span>. Todos os direitos reservados.</p>
+    <ul class="footer-links">
+      <li><a href="/acesso/termos-zd6u3m">Termos de uso</a></li>
+      <li><a href="/acesso/politica-zd1p7k">Privacidade</a></li>
+      <li><a href="/acesso/lgpd-zd5n8r">LGPD</a></li>
+      <li><a href="/acesso/entrar-zendoc-zd8c1t">Login</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script nonce="{{CSP_NONCE}}">
+  const nav=document.getElementById('nav');
+  window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>40)},{passive:true});
+  const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)}});},{threshold:0.06});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+  function animateTyping(){const t=document.querySelector('.wa-typing');if(!t)return;t.style.display='flex';setTimeout(()=>{t.style.display='none';setTimeout(animateTyping,3000)},2500);}
+  setTimeout(animateTyping,2000);
+  const roiPatients=document.getElementById('roi-patients');
+  const roiMissed=document.getElementById('roi-missed');
+  const roiPatientsValue=document.getElementById('roi-patients-value');
+  const roiMissedValue=document.getElementById('roi-missed-value');
+  const roiHours=document.getElementById('roi-hours');
+  const roiRecovered=document.getElementById('roi-recovered');
+  function updateRoi(){
+    if(!roiPatients||!roiMissed||!roiHours||!roiRecovered)return;
+    const patients=Number(roiPatients.value||0);
+    const missed=Number(roiMissed.value||0);
+    const hours=Math.max(8,Math.round((patients*0.45)+(missed*0.4)));
+    const recovered=Math.max(2,Math.round(missed*0.38));
+    if(roiPatientsValue)roiPatientsValue.textContent=patients;
+    if(roiMissedValue)roiMissedValue.textContent=missed;
+    roiHours.textContent=`${hours}h`;
+    roiRecovered.textContent=recovered;
+  }
+  [roiPatients,roiMissed].forEach(el=>el&&el.addEventListener('input',updateRoi));
+  updateRoi();
+</script>
+</body>
+</html>
