@@ -195,9 +195,3 @@ npm run build:css
 - [Texto para apresentação no GitHub](./docs/GITHUB_DESCRIPTION.md)
 - [Modelo de publicação no LinkedIn](./docs/LINKEDIN_POST.md)
 - [Como contribuir](./CONTRIBUTING.md)
-
-## Licença
-
-Este repositório está marcado como `UNLICENSED`. A publicação no GitHub não concede
-automaticamente direito de uso, cópia ou distribuição. Adicione uma licença explícita
-antes de aceitar contribuições externas ou liberar o uso do código.
