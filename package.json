@@ -78,7 +78,7 @@
         "whatsapp-web.js": "^1.25.0",
         "winston": "^3.13.0",
         "yauzl": "^3.4.0",
-        "zod": "^3.23.8"
+        "zod": "^4.4.3"
     },
     "devDependencies": {
         "@babel/preset-env": "^7.24.7",
